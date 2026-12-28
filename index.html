@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>natural-history-archive</title>
+
+  <style>
+    @import url('https://googleapis.com');
+
+:root {
+  --bg-wallpaper: #f3e6cc;
+    --cream: #fffdf5;
+      --vanilla: #fff3c4;
+        --butter: #f6dc84;
+          --brown-dark: #6b4423;
+            --brown-mid: #9c6b3f;
+              --brown-light: #d7b993;
+              }
+
+              * {
+                box-sizing: border-box;
+                  margin: 0;
+                    padding: 0;
+                    }
+
+                    body {
+                      background-color: var(--bg-wallpaper);
+                        background-image:
+                            radial-gradient(rgba(107, 68, 35, 0.16) 2px, transparent 2px),
+                                radial-gradient(rgba(156, 107, 63, 0.12) 1.5px, transparent 1.5px);
+                                  background-size: 24px 24px;
+                                    background-position: 0 0, 12px 12px;
+                                      font-family: 'Plus Jakarta Sans', sans-serif;
+                                        color: var(--brown-dark);
+                                          padding: 20px 16px 30px 16px;
+                                          }
+
+                                          /* Main Decorative Header Container */
+                                          .hd-header {
+                                            position: relative;
+                                              max-width: 1120px;
+                                                margin: 0 auto;
+                                                  background-color: var(--cream);
+                                                    border: 2px solid var(--brown-dark);
+                                                      border-radius: 22px 22px 14px 14px;
+                                                        box-shadow: 0 6px 0 var(--brown-dark);
+                                                          padding-bottom: 12px;
+                                                          }
+
+                                                          /* Top Striped Cafe Awning */
+                                                          .hd-awning {
+                                                            display: flex;
+                                                              height: 20px;
+                                                                border-bottom: 2px solid var(--brown-dark);
+                                                                  border-radius: 20px 20px 0 0;
+                                                                    overflow: hidden;
+                                                                      background-color: var(--vanilla);
+                                                                      }
+
+                                                                      .hd-awning span {
+                                                                        flex: 1;
+                                                                          border-right: 1.5px solid var(--brown-dark);
+                                                                            border-bottom-left-radius: 10px;
+                                                                              border-bottom-right-radius: 10px;
+                                                                              }
+
+                                                                              .hd-awning span:last-child {
+                                                                                border-right: none;
+                                                                                }
+
+                                                                                .hd-awning span:nth-child(odd) {
+                                                                                  background-color: var(--brown-dark);
+                                                                                  }
+
+                                                                                  .hd-awning span:nth-child(even) {
+                                                                                    background-color: var(--vanilla);
+                                                                                    }
+
+                                                                                    /* Ornamental Ribbon Bar */
+                                                                                    .hd-ornament-bar {
+                                                                                      display: flex;
+                                                                                        align-items: center;
+                                                                                          justify-content: center;
+                                                                                            gap: 10px;
+                                                                                              padding: 7px 18px 2px 18px;
+                                                                                                user-select: none;
+                                                                                                }
+
+                                                                                                .hd-line {
+                                                                                                  flex: 1;
+                                                                                                    height: 1.5px;
+                                                                                                      border-top: 1.5px dashed var(--brown-light);
+                                                                                                      }
+
+                                                                                                      .hd-ornament-text {
+                                                                                                        font-size: 0.72rem;
+                                                                                                          font-weight: 700;
+                                                                                                            color: var(--brown-mid);
+                                                                                                              letter-spacing: 0.08em;
+                                                                                                              }
+
+                                                                                                              /* Inner Double-Stitched Card Frame */
+                                                                                                              .hd-frame {
+                                                                                                                margin: 6px 12px 0 12px;
+                                                                                                                  padding: 10px 14px;
+                                                                                                                    background-color: var(--vanilla);
+                                                                                                                      border: 1.5px dashed var(--brown-dark);
+                                                                                                                        border-radius: 16px;
+                                                                                                                          box-shadow: inset 0 0 0 3px var(--cream);
+                                                                                                                          }
+
+                                                                                                                          /* 3-Column Navigation Grid */
+                                                                                                                          .hd-navbar {
+                                                                                                                            display: grid;
+                                                                                                                              grid-template-columns: 1fr auto 1fr;
+                                                                                                                                align-items: center;
+                                                                                                                                  gap: 10px;
+                                                                                                                                  }
+
+                                                                                                                                  /* Left: Group Logo */
+                                                                                                                                  .hd-left {
+                                                                                                                                    display: flex;
+                                                                                                                                      justify-content: flex-start;
+                                                                                                                                        align-items: center;
+                                                                                                                                        }
+
+                                                                                                                                        .hd-logo {
+                                                                                                                                          display: inline-flex;
+                                                                                                                                            align-items: center;
+                                                                                                                                              gap: 10px;
+                                                                                                                                                text-decoration: none;
+                                                                                                                                                  color: var(--brown-dark);
+                                                                                                                                                    transition: transform 0.15s ease;
+                                                                                                                                                    }
+
+                                                                                                                                                    .hd-logo:hover {
+                                                                                                                                                      transform: translateY(-1px);
+                                                                                                                                                      }
+
+                                                                                                                                                      .hd-logo-seal {
+                                                                                                                                                        width: 40px;
+                                                                                                                                                          height: 40px;
+                                                                                                                                                            border-radius: 50%;
+                                                                                                                                                              background-color: var(--brown-dark);
+                                                                                                                                                                border: 2px solid var(--brown-dark);
+                                                                                                                                                                  box-shadow: inset 0 0 0 2.5px var(--butter);
+                                                                                                                                                                    color: var(--vanilla);
+                                                                                                                                                                      display: flex;
+                                                                                                                                                                        align-items: center;
+                                                                                                                                                                          justify-content: center;
+                                                                                                                                                                            flex-shrink: 0;
+                                                                                                                                                                            }
+
+                                                                                                                                                                            .hd-logo-words {
+                                                                                                                                                                              display: flex;
+                                                                                                                                                                                flex-direction: column;
+                                                                                                                                                                                  line-height: 1.05;
+                                                                                                                                                                                  }
+
+                                                                                                                                                                                  .hd-logo-main {
+                                                                                                                                                                                    font-family: 'Cormorant Garamond', serif;
+                                                                                                                                                                                      font-size: 1.55rem;
+                                                                                                                                                                                        font-weight: 700;
+                                                                                                                                                                                          font-style: italic;
+                                                                                                                                                                                            color: var(--brown-dark);
+                                                                                                                                                                                            }
+
+                                                                                                                                                                                            .hd-spark {
+                                                                                                                                                                                              font-style: normal;
+                                                                                                                                                                                                font-size: 0.85rem;
+                                                                                                                                                                                                  color: var(--brown-mid);
+                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                  .hd-logo-tag {
+                                                                                                                                                                                                    font-size: 0.64rem;
+                                                                                                                                                                                                      font-weight: 700;
+                                                                                                                                                                                                        color: var(--brown-mid);
+                                                                                                                                                                                                          letter-spacing: 0.04em;
+                                                                                                                                                                                                            margin-top: 2px;
+                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                            /* Center: Decorative Navigation Tabs */
+                                                                                                                                                                                                            .hd-nav-links {
+                                                                                                                                                                                                              display: flex;
+                                                                                                                                                                                                                align-items: center;
+                                                                                                                                                                                                                  justify-content: center;
+                                                                                                                                                                                                                    list-style: none;
+                                                                                                                                                                                                                      gap: 4px;
+                                                                                                                                                                                                                        background-color: var(--cream);
+                                                                                                                                                                                                                          padding: 5px 7px;
+                                                                                                                                                                                                                            border-radius: 999px;
+                                                                                                                                                                                                                              border: 1.5px solid var(--brown-dark);
+                                                                                                                                                                                                                                box-shadow: 0 2px 0 var(--brown-dark);
+                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                .hd-nav-links a {
+                                                                                                                                                                                                                                  text-decoration: none;
+                                                                                                                                                                                                                                    color: var(--brown-mid);
+                                                                                                                                                                                                                                      font-size: 0.8rem;
+                                                                                                                                                                                                                                        font-weight: 700;
+                                                                                                                                                                                                                                          padding: 6px 12px;
+                                                                                                                                                                                                                                            border-radius: 999px;
+                                                                                                                                                                                                                                              transition: all 0.15s ease;
+                                                                                                                                                                                                                                                display: block;
+                                                                                                                                                                                                                                                  white-space: nowrap;
+                                                                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                                                                  .hd-nav-links a:hover {
+                                                                                                                                                                                                                                                    color: var(--brown-dark);
+                                                                                                                                                                                                                                                      background-color: var(--vanilla);
+                                                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                                                      .hd-nav-links a.active {
+                                                                                                                                                                                                                                                        color: var(--cream);
+                                                                                                                                                                                                                                                          background-color: var(--brown-dark);
+                                                                                                                                                                                                                                                          }
+
+                                                                                                                                                                                                                                                          .hd-nav-links a.active::before {
+                                                                                                                                                                                                                                                            content: '✦ ';
+                                                                                                                                                                                                                                                              font-size: 0.62rem;
+                                                                                                                                                                                                                                                                color: var(--butter);
+                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                /* Right: Shop Icon & Profile Picture */
+                                                                                                                                                                                                                                                                .hd-right {
+                                                                                                                                                                                                                                                                  display: flex;
+                                                                                                                                                                                                                                                                    justify-content: flex-end;
+                                                                                                                                                                                                                                                                      align-items: center;
+                                                                                                                                                                                                                                                                        gap: 10px;
+                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                        .hd-shop-btn {
+                                                                                                                                                                                                                                                                          width: 38px;
+                                                                                                                                                                                                                                                                            height: 38px;
+                                                                                                                                                                                                                                                                              border-radius: 50%;
+                                                                                                                                                                                                                                                                                background-color: var(--cream);
+                                                                                                                                                                                                                                                                                  border: 1.5px solid var(--brown-dark);
+                                                                                                                                                                                                                                                                                    box-shadow: 0 2px 0 var(--brown-dark);
+                                                                                                                                                                                                                                                                                      color: var(--brown-dark);
+                                                                                                                                                                                                                                                                                        display: flex;
+                                                                                                                                                                                                                                                                                          align-items: center;
+                                                                                                                                                                                                                                                                                            justify-content: center;
+                                                                                                                                                                                                                                                                                              text-decoration: none;
+                                                                                                                                                                                                                                                                                                transition: all 0.15s ease;
+                                                                                                                                                                                                                                                                                                  flex-shrink: 0;
+                                                                                                                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                                                                                                                  .hd-shop-btn:hover {
+                                                                                                                                                                                                                                                                                                    background-color: var(--brown-dark);
+                                                                                                                                                                                                                                                                                                      color: var(--cream);
+                                                                                                                                                                                                                                                                                                        transform: translateY(-1px);
+                                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                        .hd-profile {
+                                                                                                                                                                                                                                                                                                          position: relative;
+                                                                                                                                                                                                                                                                                                            text-decoration: none;
+                                                                                                                                                                                                                                                                                                              display: flex;
+                                                                                                                                                                                                                                                                                                                align-items: center;
+                                                                                                                                                                                                                                                                                                                  flex-shrink: 0;
+                                                                                                                                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                                                                                                                                  .hd-bow {
+                                                                                                                                                                                                                                                                                                                    position: absolute;
+                                                                                                                                                                                                                                                                                                                      top: -7px;
+                                                                                                                                                                                                                                                                                                                        right: -4px;
+                                                                                                                                                                                                                                                                                                                          z-index: 2;
+                                                                                                                                                                                                                                                                                                                            color: var(--brown-dark);
+                                                                                                                                                                                                                                                                                                                              transform: rotate(14deg);
+                                                                                                                                                                                                                                                                                                                                pointer-events: none;
+                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                .hd-avatar {
+                                                                                                                                                                                                                                                                                                                                  width: 40px;
+                                                                                                                                                                                                                                                                                                                                    height: 40px;
+                                                                                                                                                                                                                                                                                                                                      border-radius: 50%;
+                                                                                                                                                                                                                                                                                                                                        background-color: var(--butter);
+                                                                                                                                                                                                                                                                                                                                          border: 2px solid var(--brown-dark);
+                                                                                                                                                                                                                                                                                                                                            box-shadow: inset 0 0 0 2px var(--cream), 0 2px 0 var(--brown-dark);
+                                                                                                                                                                                                                                                                                                                                              color: var(--brown-dark);
+                                                                                                                                                                                                                                                                                                                                                display: flex;
+                                                                                                                                                                                                                                                                                                                                                  align-items: center;
+                                                                                                                                                                                                                                                                                                                                                    justify-content: center;
+                                                                                                                                                                                                                                                                                                                                                      overflow: hidden;
+                                                                                                                                                                                                                                                                                                                                                        transition: transform 0.15s ease;
+                                                                                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                                                                        .hd-avatar img {
+                                                                                                                                                                                                                                                                                                                                                          width: 100%;
+                                                                                                                                                                                                                                                                                                                                                            height: 100%;
+                                                                                                                                                                                                                                                                                                                                                              object-fit: cover;
+                                                                                                                                                                                                                                                                                                                                                              }
+
+                                                                                                                                                                                                                                                                                                                                                              .hd-profile:hover .hd-avatar {
+                                                                                                                                                                                                                                                                                                                                                                transform: scale(1.06);
+                                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                                /* Bottom Scalloped Lace Trim */
+                                                                                                                                                                                                                                                                                                                                                                .hd-lace-bottom {
+                                                                                                                                                                                                                                                                                                                                                                  position: absolute;
+                                                                                                                                                                                                                                                                                                                                                                    left: 18px;
+                                                                                                                                                                                                                                                                                                                                                                      right: 18px;
+                                                                                                                                                                                                                                                                                                                                                                        bottom: -10px;
+                                                                                                                                                                                                                                                                                                                                                                          height: 10px;
+                                                                                                                                                                                                                                                                                                                                                                            background-image: radial-gradient(circle at 8px 0, var(--cream) 6px, var(--brown-dark) 6.5px, var(--brown-dark) 8px, transparent 8.5px);
+                                                                                                                                                                                                                                                                                                                                                                              background-size: 16px 10px;
+                                                                                                                                                                                                                                                                                                                                                                                background-repeat: repeat-x;
+                                                                                                                                                                                                                                                                                                                                                                                  pointer-events: none;
+                                                                                                                                                                                                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                                                                                                                                                                                                  /* Clean layout on narrow preview screens */
+                                                                                                                                                                                                                                                                                                                                                                                  @media (max-width: 720px) {
+                                                                                                                                                                                                                                                                                                                                                                                    .hd-navbar {
+                                                                                                                                                                                                                                                                                                                                                                                        grid-template-columns: 1fr 1fr;
+                                                                                                                                                                                                                                                                                                                                                                                            row-gap: 10px;
+                                                                                                                                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                                                                                                                                                                .hd-nav-links {
+                                                                                                                                                                                                                                                                                                                                                                                                    grid-column: 1 / -1;
+                                                                                                                                                                                                                                                                                                                                                                                                        order: 3;
+                                                                                                                                                                                                                                                                                                                                                                                                            flex-wrap: wrap;
+                                                                                                                                                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                                                                                                                                                                              }
+     /* === ADD-ON: CUTER SCALLOPED AWNING & BOUNCY TABS === */
+     .hd-awning {
+       display: flex;
+         height: 26px !important;
+           border-bottom: none !important;
+             border-radius: 20px 20px 0 0;
+               overflow: visible !important;
+                 background-color: transparent !important;
+                   padding: 0 2px;
+                   }
+
+                   .hd-awning span {
+                     position: relative;
+                       flex: 1;
+                         height: 24px;
+                           border: 2px solid var(--brown-dark);
+                             border-top: none;
+                               border-bottom-left-radius: 999px !important;
+                                 border-bottom-right-radius: 999px !important;
+                                   margin-left: -2px;
+                                     box-shadow: 0 3px 0 rgba(107, 68, 35, 0.14);
+                                     }
+
+                                     .hd-awning span:first-child {
+                                       margin-left: 0;
+                                       }
+
+                                       .hd-awning span:nth-child(odd)::after {
+                                         content: '';
+                                           position: absolute;
+                                             bottom: 5px;
+                                               left: 50%;
+                                                 transform: translateX(-50%);
+                                                   width: 4px;
+                                                     height: 4px;
+                                                       border-radius: 50%;
+                                                         background-color: var(--vanilla);
+                                                         }
+
+                                                         .hd-nav-links a {
+                                                           position: relative;
+                                                             display: inline-flex !important;
+                                                               align-items: center;
+                                                                 gap: 5px;
+                                                                   transition:
+                                                                       transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                                                                           background-color 0.25s ease,
+                                                                               color 0.25s ease !important;
+                                                                               }
+
+                                                                               .hd-nav-links a:hover {
+                                                                                 transform: translateY(-2px) scale(1.04);
+                                                                                 }
+
+                                                                                 .hd-nav-links a:active {
+                                                                                   transform: scale(0.92);
+                                                                                   }
+
+                                                                                   .hd-nav-links a.active {
+                                                                                     animation: tabSquishBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+                                                                                     }
+
+                                                                                     .hd-nav-links a.active::before {
+                                                                                       content: '✦' !important;
+                                                                                         display: inline-block;
+                                                                                           animation: starPopSpin 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+                                                                                           }
+
+                                                                                           @keyframes tabSquishBounce {
+                                                                                             0%   { transform: scale(0.88); }
+                                                                                               45%  { transform: scale(1.12, 0.92) translateY(-3px); }
+                                                                                                 75%  { transform: scale(0.96, 1.04) translateY(0); }
+                                                                                                   100% { transform: scale(1) translateY(0); }
+                                                                                                   }
+
+                                                                                                   @keyframes starPopSpin {
+                                                                                                     0%   { transform: scale(0) rotate(-90deg); opacity: 0; }
+                                                                                                       70%  { transform: scale(1.3) rotate(15deg); opacity: 1; }
+                                                                                                         100% { transform: scale(1) rotate(0deg); opacity: 1; }
+                                                                                                         }
+  /* === ADD-ON: SOFT & HARMONIOUS SHAPES CORRECTION === */
+  :root {
+    --brown-soft-line: #7a502c;
+      --shadow-soft: rgba(107, 68, 35, 0.14);
+      }
+
+      /* Outer header: softer corners and cushioned shadow */
+      .hd-header {
+        border-width: 1.5px !important;
+          border-color: var(--brown-soft-line) !important;
+            border-radius: 28px 28px 20px 20px !important;
+              box-shadow:
+                  0 5px 0 rgba(122, 80, 44, 0.22),
+                      0 10px 22px var(--shadow-soft) !important;
+                      }
+
+                      /* Awning: smooth alignment with the rounded top corners */
+                      .hd-awning {
+                        border-radius: 26px 26px 0 0 !important;
+                          padding: 0 !important;
+                            overflow: hidden !important;
+                              height: 24px !important;
+                              }
+
+                              .hd-awning span {
+                                height: 22px !important;
+                                  border-width: 1.5px !important;
+                                    border-color: var(--brown-soft-line) !important;
+                                      margin-left: -1.5px !important;
+                                        box-shadow: 0 2px 0 rgba(122, 80, 44, 0.1) !important;
+                                        }
+
+                                        .hd-awning span:first-child {
+                                          margin-left: 0 !important;
+                                          }
+
+                                          /* Inner dashed card: softer radius matching the outer shell */
+                                          .hd-frame {
+                                            margin: 8px 14px 2px 14px !important;
+                                              padding: 10px 16px !important;
+                                                border-radius: 20px !important;
+                                                  border-color: rgba(122, 80, 44, 0.55) !important;
+                                                    box-shadow: inset 0 0 0 3px var(--cream) !important;
+                                                    }
+
+                                                    /* Logo emblem & buttons: soft consistent outlines */
+                                                    .hd-logo-seal,
+                                                    .hd-shop-btn,
+                                                    .hd-avatar {
+                                                      border-width: 1.5px !important;
+                                                        border-color: var(--brown-soft-line) !important;
+                                                          box-shadow: 0 2px 0 rgba(122, 80, 44, 0.2) !important;
+                                                          }
+
+                                                          .hd-logo-seal {
+                                                            box-shadow:
+                                                                inset 0 0 0 2.5px var(--butter),
+                                                                    0 2px 0 rgba(122, 80, 44, 0.2) !important;
+                                                                    }
+
+                                                                    .hd-avatar {
+                                                                      box-shadow:
+                                                                          inset 0 0 0 2px var(--cream),
+                                                                              0 2px 0 rgba(122, 80, 44, 0.2) !important;
+                                                                              }
+
+                                                                              /* Center tab pill: smoother proportions and soft border */
+                                                                              .hd-nav-links {
+                                                                                border-width: 1.5px !important;
+                                                                                  border-color: var(--brown-soft-line) !important;
+                                                                                    padding: 5px 8px !important;
+                                                                                      gap: 5px !important;
+                                                                                        box-shadow: 0 2px 0 rgba(122, 80, 44, 0.18) !important;
+                                                                                        }
+
+                                                                                        .hd-nav-links a {
+                                                                                          padding: 6px 14px !important;
+                                                                                            line-height: 1.2 !important;
+                                                                                            }
+
+                                                                                            /* Soften bow stroke and position */
+                                                                                            .hd-bow {
+                                                                                              top: -6px !important;
+                                                                                                right: -3px !important;
+                                                                                                  color: var(--brown-soft-line) !important;
+                                                                                                  }
+
+                                                                                                  /* Bottom scalloped trim: slightly softer curve */
+                                                                                                  .hd-lace-bottom {
+                                                                                                    left: 22px !important;
+                                                                                                      right: 22px !important;
+                                                                                                        bottom: -9px !important;
+                                                                                                          height: 9px !important;
+                                                                                                            background-image: radial-gradient(
+                                                                                                                circle at 8px 0,
+                                                                                                                    var(--cream) 6px,
+                                                                                                                        var(--brown-soft-line) 6.5px,
+                                                                                                                            var(--brown-soft-line) 7.5px,
+                                                                                                                                transparent 8px
+                                                                                                                                  ) !important;
+                                                                                                                                  }
+  /* === ADD-ON: REMOVE BOTTOM CIRCLES & SMOOTH BOTTOM FINISH === */
+  .hd-lace-bottom {
+    display: none !important;
+    }
+
+    .hd-header {
+      border-radius: 28px !important;
+        padding-bottom: 14px !important;
+        }
+ .cafe-content {
+  max-width: 720px;
+  margin: 18px auto 32px;
+  padding: 0 14px;
+}
+
+.double-box {
+  background: var(--vanilla, #fffdf8);
+  border: 2px solid var(--brown-mid, #8c5a2b);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px var(--vanilla, #fffdf8),
+              inset 0 0 0 5.5px dashed var(--brown-light, #c59b4b);
+  padding: 16px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.section-title {
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--brown-dark, #5c3a1e);
+  margin-bottom: 12px;
+}
+
+.sub-note {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--brown-mid, #8c5a2b);
+  margin-bottom: 12px;
+}
+
+.ornament {
+  display: block;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  color: var(--brown-light, #c59b4b);
+  margin-bottom: 6px;
+}
+.carousel {
+  position: relative;
+  text-align: center;
+  padding: 24px 36px;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, var(--vanilla, #fffdf8), var(--butter, #f4e7cf));
+}
+
+.carousel-slide { display: none; }
+.carousel-slide.active { display: block; }
+.carousel-slide h2 { font-size: 1.25rem; margin-bottom: 4px; }
+.carousel-slide p { font-size: 0.85rem; color: var(--brown-mid, #8c5a2b); }
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brown-mid, #8c5a2b);
+  background: var(--vanilla, #fffdf8);
+  color: var(--brown-dark, #5c3a1e);
+  cursor: pointer;
+}
+.carousel-arrow.prev { left: 10px; }
+.carousel-arrow.next { right: 10px; }
+
+.carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.carousel-dots .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--butter, #f4e7cf);
+  border: 1px solid var(--brown-mid, #8c5a2b);
+  cursor: pointer;
+}
+.carousel-dots .dot.active { background: var(--brown-dark, #5c3a1e); }
+
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.step-card { padding: 12px 6px; }
+.step-num { display: block; font-size: 0.72rem; color: var(--brown-light, #c59b4b); font-weight: 700; }
+.step-card strong { font-size: 0.85rem; }
+
+.notice-card { padding: 0; margin-bottom: 10px; overflow: hidden; }
+.notice-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  color: var(--brown-dark, #5c3a1e);
+  text-align: left;
+  cursor: pointer;
+}
+.notice-label { font-size: 0.86rem; }
+.notice-meta { font-size: 0.76rem; color: var(--brown-mid, #8c5a2b); white-space: nowrap; }
+.notice-body {
+  display: none;
+  padding: 10px 16px 14px;
+  font-size: 0.84rem;
+  color: var(--brown-mid, #8c5a2b);
+  border-top: 1px dashed var(--brown-light, #c59b4b);
+}
+.notice-card.open .notice-body { display: block; }
+ .members-pyramid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 16px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.member-item {
+  width: calc(33.33% - 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.member-bow {
+  font-size: 0.9rem;
+  color: var(--brown-mid, #8c5a2b);
+  margin-bottom: 2px;
+}
+
+.member-ring {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--vanilla, #fffdf8);
+  border: 2px solid var(--brown-mid, #8c5a2b);
+  box-shadow: inset 0 0 0 3px var(--butter, #f4e7cf),
+              inset 0 0 0 4.5px dashed var(--brown-light, #c59b4b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brown-dark, #5c3a1e);
+}
+
+.member-name-label {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.cafe-form { display: flex; flex-direction: column; gap: 8px; }
+.cafe-form label { font-size: 0.8rem; font-weight: 700; }
+.cafe-form input, .cafe-form textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--brown-light, #c59b4b);
+  background: var(--cream, #fffcf5);
+  font-family: inherit;
+  color: var(--brown-dark, #5c3a1e);
+}
+
+.gold-btn {
+  margin-top: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--brown-dark, #5c3a1e);
+  background: var(--brown-light, #c59b4b);
+  color: var(--vanilla, #fffdf8);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-btn {
+  background: var(--butter, #f4e7cf);
+  border: 1px solid var(--brown-mid, #8c5a2b);
+  color: var(--brown-dark, #5c3a1e);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+ .game-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.score-pill, .timer-pill {
+  background: var(--butter, #f4e7cf);
+  border: 1.5px solid var(--brown-mid, #8c5a2b);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.game-arena {
+  position: relative;
+  height: 220px;
+  background: var(--cream, #fffcf5);
+  border: 1.5px dashed var(--brown-light, #c59b4b);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 253, 248, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  z-index: 2;
+}
+
+.teacup {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 28px;
+  background: var(--brown-mid, #8c5a2b);
+  color: var(--vanilla, #fffdf8);
+  border-radius: 0 0 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.falling-drop {
+  position: absolute;
+  top: 0;
+  font-size: 1rem;
+  color: var(--brown-light, #c59b4b);
+  font-weight: 700;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.ctrl-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--brown-mid, #8c5a2b);
+  background: var(--butter, #f4e7cf);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--brown-light, #c59b4b);
+}
+.track-item:last-child { border-bottom: none; }
+.track-badge {
+  background: var(--butter, #f4e7cf);
+  border: 1px solid var(--brown-mid, #8c5a2b);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.about-card p { font-size: 0.88rem; margin-bottom: 8px; line-height: 1.45; }
+.status-msg { text-align: center; font-size: 0.82rem; font-weight: 700; margin-top: 8px; }
+
+.awning-bottom {
+  margin-top: 24px;
+  transform: rotate(180deg);
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(92, 58, 30, 0.45);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 999;
+}
+.modal-backdrop.hidden, .hidden { display: none !important; }
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  max-height: 88vh;
+  overflow-y: auto;
+  text-align: center;
+  padding: 18px 16px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--brown-mid, #8c5a2b);
+  background: var(--butter, #f4e7cf);
+  cursor: pointer;
+}
+
+.photo-placeholder {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 6px;
+  border-radius: 16px;
+  background: var(--butter, #f4e7cf);
+  border: 1.5px solid var(--brown-mid, #8c5a2b);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.photo-dots { display: flex; justify-content: center; gap: 5px; margin-bottom: 8px; }
+.p-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--butter, #f4e7cf); border: 1px solid var(--brown-mid, #8c5a2b); }
+.p-dot.active { background: var(--brown-dark, #5c3a1e); }
+
+.pos-pill {
+  display: inline-block;
+  background: var(--butter, #f4e7cf);
+  border: 1px solid var(--brown-mid, #8c5a2b);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.78rem;
+  margin: 4px 0 10px;
+}
+
+.member-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mini-stat {
+  background: var(--cream, #fffcf5);
+  border: 1px solid var(--brown-light, #c59b4b);
+  border-radius: 12px;
+  padding: 6px 4px;
+  font-size: 0.78rem;
+}
+.stat-label { display: block; font-size: 0.68rem; color: var(--brown-mid, #8c5a2b); }
+.colour-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+.daily-status-box {
+  background: var(--butter, #f4e7cf);
+  border-radius: 12px;
+  padding: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+.shop-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--brown-light, #c59b4b);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.auth-tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
+.auth-switch {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--brown-mid, #8c5a2b);
+  background: var(--cream, #fffcf5);
+  cursor: pointer;
+}
+.auth-switch.active { background: var(--brown-dark, #5c3a1e); color: var(--vanilla, #fffdf8); }
+
+.avatar-preview, .pass-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid var(--brown-mid, #8c5a2b);
+  background: var(--butter, #f4e7cf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 6px;
+  object-fit: cover;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.pass-header { display: flex; align-items: center; gap: 12px; text-align: left; margin: 10px 0; }
+.pass-points { background: var(--butter, #f4e7cf); padding: 8px; border-radius: 12px; margin-bottom: 10px; }
+.album-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 6px 0 12px; }
+.album-tags li { background: var(--cream, #fffcf5); border: 1px solid var(--brown-light, #c59b4b); border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; }
+ /* === CUTE MILK-TEA & SOFT LATTE ADD-ON === */
+:root {
+  --bg-wallpaper: #f5ebe4;
+  --cream: #fffaf7;
+  --vanilla: #fffdfb;
+  --butter: #f7eae4;
+  --brown-dark: #573728;
+  --brown-mid: #8c5c47;
+  --brown-light: #c49276;
+}
+
+/* Zarterer Hintergrund mit kleinen Herzen & Punkten */
+body {
+  background-color: var(--bg-wallpaper) !important;
+  background-image:
+    radial-gradient(rgba(196, 146, 118, 0.22) 2px, transparent 2px),
+    radial-gradient(rgba(232, 180, 184, 0.25) 1.5px, transparent 1.5px) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0, 12px 12px !important;
+}
+
+/* Weicherer, cuter Doppelrahmen mit zartem Rosé-Caramel-Schimmer */
+.double-box,
+.frame {
+  background: var(--vanilla) !important;
+  border-color: #9e6b55 !important;
+  box-shadow:
+    0 6px 16px rgba(87, 55, 40, 0.06),
+    inset 0 0 0 4px var(--vanilla),
+    inset 0 0 0 5.5px dashed #cfa38c !important;
+}
+
+/* Karussell in zartem Strawberry-Milk-Gradient statt Gelb */
+.carousel {
+  background: linear-gradient(135deg, #fffdfb 0%, #f9ece8 55%, #f5e6df 100%) !important;
+}
+
+/* Niedliche Member-Ringe mit Schleifen-Wackeln & Rosé-Glow */
+.member-ring {
+  background: radial-gradient(circle at top, #fffdfb, #f8ebe6) !important;
+  border-color: #9e6b55 !important;
+  box-shadow:
+    0 4px 10px rgba(158, 107, 85, 0.12),
+    inset 0 0 0 3px #f7eae4,
+    inset 0 0 0 4.5px dashed #cfa38c !important;
+  transition: transform 0.25s ease;
+}
+
+.member-item:hover .member-ring,
+.member-item:active .member-ring {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.member-bow {
+  color: #b87a6b !important;
+  animation: bowFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes bowFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Weichere Caramel-Buttons statt hartem Gelbgold */
+.gold-btn {
+  background: linear-gradient(180deg, #c9967c, #b07a60) !important;
+  border-color: #6e4534 !important;
+  box-shadow: 0 3px 0 #6e4534;
+  transition: transform 0.15s ease;
+}
+
+.gold-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #6e4534;
+}
+
+/* Sanfte Milk-Tea-Pills & Badges */
+.pos-pill, .score-pill, .timer-pill, .track-badge, .daily-status-box, .pass-points {
+  background: #f7eae4 !important;
+  border-color: #b8846c !important;
+}
+.auth-switch {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, color 0.25s ease;
+}
+
+.auth-switch.active {
+  transform: scale(1.06);
+}
+
+.auth-slide-in {
+  animation: authFlipBounce 0.36s cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+@keyframes authFlipBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+ /* === CUTE MODAL & AUTH WINDOW ADD-ON === */
+.modal-card {
+  border-radius: 26px !important;
+  padding: 24px 18px 20px !important;
+  background: linear-gradient(180deg, #fffdfb 0%, #fff6f2 100%) !important;
+  box-shadow:
+    0 14px 32px rgba(87, 55, 40, 0.22),
+    inset 0 0 0 4px #fffdfb,
+    inset 0 0 0 6px dashed #cfa38c !important;
+  animation: modalPopCute 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPopCute {
+  0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Kleine Ornament-Krone oben im Pop-up */
+.modal-card::before {
+  content: "ʚ♡ɞ";
+  display: block;
+  font-size: 0.9rem;
+  color: #b87a6b;
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+/* Niedlicher runder Schließen-Button */
+.modal-close {
+  top: 12px !important;
+  right: 12px !important;
+  width: 30px !important;
+  height: 30px !important;
+  background: #f7eae4 !important;
+  color: #6e4534 !important;
+  border: 1.5px solid #b8846c !important;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.modal-close:hover,
+.modal-close:active {
+  transform: rotate(90deg) scale(1.08);
+  background: #edd7ce !important;
+}
+
+/* Weiche Eingabefelder mit Rosé-Fokus */
+.cafe-form input,
+.cafe-form textarea {
+  border-radius: 14px !important;
+  border: 1.5px solid #d4aa96 !important;
+  background: #fffdfb !important;
+  padding: 10px 14px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cafe-form input:focus,
+.cafe-form textarea:focus {
+  outline: none;
+  border-color: #9e6b55 !important;
+  box-shadow: 0 0 0 3px rgba(207, 163, 140, 0.28);
+}
+
+/* Süßer Avatar-Upload-Kreis */
+.avatar-preview {
+  width: 76px !important;
+  height: 76px !important;
+  border: 2px dashed #b8846c !important;
+  background: radial-gradient(circle, #fffdfb, #f7eae4) !important;
+  box-shadow: 0 4px 10px rgba(158, 107, 85, 0.14);
+  transition: transform 0.2s ease;
+}
+
+.avatar-preview:hover {
+  transform: scale(1.05);
+}
+
+/* Schöne Pill-Leiste für Sign In / Create Account */
+.auth-tabs {
+  background: #f5e6df;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid #cfa38c;
+  display: inline-flex !important;
+  margin-bottom: 14px !important;
+}
+
+.auth-switch {
+  border: none !important;
+  background: transparent !important;
+  color: #7c513e !important;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 7px 16px !important;
+}
+
+.auth-switch.active {
+  background: #8c5c47 !important;
+  color: #fffdfb !important;
+  box-shadow: 0 2px 6px rgba(87, 55, 40, 0.2);
+}
+/* Versteckt loses Auth-Element unten auf der Seite */
+body > #authSection,
+main ~ #authSection,
+.cafe-content ~ #authSection {
+  display: none !important;
+}
+/* === SAFE HIDE AUTH OUTSIDE OPEN MODAL === */
+#authSection,
+#passSection {
+  display: none !important;
+}
+
+#accountModal:not(.hidden) #authSection:not(.hidden),
+#accountModal:not(.hidden) #passSection:not(.hidden) {
+  display: block !important;
+}
+/* === GAMES ARCADE & LUVBEE POINTS ADD-ON === */
+.game-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.game-tab-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #b8846c;
+  background: #fffdfb;
+  color: #6e4534;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-tab-btn.active {
+  background: #8c5c47;
+  color: #fffdfb;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.mem-card {
+  height: 58px;
+  border-radius: 12px;
+  border: 1.5px solid #b8846c;
+  background: #f7eae4;
+  color: #573728;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.mem-card.flipped, .mem-card.matched {
+  background: #fffdfb;
+  border-color: #8c5c47;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.quiz-opt-btn {
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #cfa38c;
+  background: #fffaf7;
+  color: #573728;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.quiz-opt-btn:hover {
+  background: #f7eae4;
+}
+/* === CUSTOM CANVA THUMBNAIL FIT === */
+.thumb-art.has-img {
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-color: #f6e7e2 !important;
+  border-style: solid !important;
+}
+
+.thumb-art.has-img .play-badge {
+  background: rgba(140, 92, 71, 0.72) !important;
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 0.68rem !important;
+}
+/* === CUTE PROFILE PAGE REDESIGN ADD-ON === */
+.pass-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 6px 0 12px;
+}
+
+.pass-avatar-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 8px;
+}
+
+.pass-avatar-large {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #8c5c47;
+  background: #f7eae4;
+  box-shadow: 0 4px 12px rgba(87, 55, 40, 0.14);
+}
+
+.edit-pfp-circle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #8c5c47;
+  color: #fffdfb;
+  border: 2px solid #fffdfb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(87, 55, 40, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.edit-pfp-circle:hover {
+  transform: scale(1.1);
+}
+
+.pass-section-box {
+  background: #fffaf7;
+  border: 1.5px solid #cfa38c;
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.pass-section-title {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #7c513e;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+/* === CUTE ADMIN DASHBOARD ADD-ON === */
+#adminModal .modal-card {
+  max-width: 400px !important;
+  background: linear-gradient(180deg, #fffdfb 0%, #f9ece8 100%) !important;
+  border-radius: 26px !important;
+  padding: 22px 18px !important;
+}
+
+#adminModal h3 {
+  font-size: 1.12rem;
+  color: #573728;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px !important;
+}
+
+/* Schöne scrollbare Pill-Leiste für die 5 Admin-Tabs */
+#adminPanelBody .auth-tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  background: #f5e6df !important;
+  padding: 6px !important;
+  border-radius: 18px !important;
+  border: 1.5px solid #cfa38c !important;
+  margin-bottom: 12px !important;
+}
+
+#adminPanelBody .auth-switch {
+  padding: 5px 11px !important;
+  font-size: 0.74rem !important;
+  border-radius: 999px !important;
+}
+
+/* Hübsche Kärtchen-Optik für jeden Admin-Bereich */
+.adm-view {
+  background: #fffaf7;
+  border: 1.5px dashed #cfa38c;
+  border-radius: 18px;
+  padding: 12px;
+  animation: authFlipBounce 0.3s ease;
+}
+
+.adm-view select,
+.adm-view input,
+.adm-view textarea {
+  border-radius: 12px !important;
+  border: 1.5px solid #d4aa96 !important;
+  background: #fffdfb !important;
+  padding: 8px 11px !important;
+  font-size: 0.82rem !important;
+  color: #573728 !important;
+}
+
+/* Süße Briefkarten für das Fan-Letter-Postfach im Admin-Bereich */
+#admLettersList > div {
+  background: #fffdfb;
+  border: 1px solid #cfa38c !important;
+  border-radius: 12px;
+  padding: 8px 10px !important;
+  margin-bottom: 7px;
+  line-height: 1.4;
+  box-shadow: 0 2px 6px rgba(87, 55, 40, 0.05);
+}
+
+#adminListBox {
+  background: #f7eae4;
+  border: 1px solid #cfa38c;
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+  </style>
+
+  
+</head>
+<body>
+  <header class="hd-header">
+    <!-- Top Striped Cafe Awning -->
+      <div class="hd-awning" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                      <span></span>
+                        </div>
+
+                          <!-- Ornamental Ribbon Divider -->
+                            <div class="hd-ornament-bar" aria-hidden="true">
+                                <span class="hd-line"></span>
+                                    <span class="hd-ornament-text">✦ ── ʚ♡ɞ ── ✦</span>
+                                        <span class="hd-line"></span>
+                                          </div>
+
+                                            <!-- Inner Double-Stitched Frame -->
+                                              <div class="hd-frame">
+                                                  <nav class="hd-navbar" aria-label="Main Navigation">
+                                                        
+                                                              <!-- Left: Group Logo -->
+                                                                    <div class="hd-left">
+                                                                            <a href="#home" class="hd-logo">
+                                                                                      <div class="hd-logo-seal" aria-hidden="true">
+                                                                                                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                                                                                                <path d="M12 2.5C12 2.5 5.5 9.8 5.5 14.5C5.5 18.09 8.41 21 12 21C15.59 21 18.5 18.09 18.5 14.5C18.5 9.8 12 2.5 12 2.5Z"></path>
+                                                                                                                              <path d="M9.5 15.5C9.5 16.88 10.62 18 12 18"></path>
+                                                                                                                                          </svg>
+                                                                                                                                                    </div>
+                                                                                                                                                              <div class="hd-logo-words">
+                                                                                                                                                                          <span class="hd-logo-main">Honeydrop <span class="hd-spark">✦</span></span>
+                                                                                                                                                                                      <span class="hd-logo-tag">ʚ afterglow entertainment ɞ</span>
+                                                                                                                                                                                                </div>
+                                                                                                                                                                                                        </a>
+                                                                                                                                                                                                              </div>
+
+                                                                                                                                                                                                                    <!-- Center: Decorative Navigation Tabs -->
+                                                                                                                                                                                                                          <ul class="hd-nav-links" id="hdNavLinks">
+                                                                                                                                                                                                                                  <li><a href="#home" class="active">Home</a></li>
+                                                                                                                                                                                                                                          <li><a href="#members">Members</a></li>
+                                                                                                                                                                                                                                                  <li><a href="#games">Games</a></li>
+                                                                                                                                                                                                                                                          <li><a href="#media">Media</a></li>
+                                                                                                                                                                                                                                                                  <li><a href="#about">About</a></li>
+                                                                                                                                                                                                                                                                        </ul>
+
+                                                                                                                                                                                                                                                                              <!-- Right: Shop Icon & Profile Picture -->
+                                                                                                                                                                                                                                                                                    <div class="hd-right">
+                                                                                                                                                                                                                                                                                            <a href="#shop" class="hd-shop-btn" title="Honeydrop Shop" aria-label="Shop">
+                                                                                                                                                                                                                                                                                                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                                                                                                                                                                                                                                                                                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                                                                                                                                                                                                                                                                                                              <line x1="3" y1="6" x2="21" y2="6"></line>
+                                                                                                                                                                                                                                                                                                                                          <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                                                                                                                                                                                                                                                                                                                                    </svg>
+                                                                                                                                                                                                                                                                                                                                                            </a>
+
+                                                                                                                                                                                                                                                                                                                                                                    <a href="#profile" class="hd-profile" title="Member Profile" aria-label="Profile">
+                                                                                                                                                                                                                                                                                                                                                                              <!-- Cute flat ribbon bow SVG -->
+                                                                                                                                                                                                                                                                                                                                                                                        <svg class="hd-bow" viewBox="0 0 32 18" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                                                                                                                                                                                                                                                                                                                                                                    <path d="M16 9C12 3 4 2 4 9C4 16 12 15 16 9Z" fill="#fff3c4"></path>
+                                                                                                                                                                                                                                                                                                                                                                                                                <path d="M16 9C20 3 28 2 28 9C28 16 20 15 16 9Z" fill="#fff3c4"></path>
+                                                                                                                                                                                                                                                                                                                                                                                                                            <circle cx="16" cy="9" r="2.2" fill="#6b4423"></circle>
+                                                                                                                                                                                                                                                                                                                                                                                                                                      </svg>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                <!-- Replace with <img src="YOUR-URL" alt="Profile"> later -->
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          <div class="hd-avatar">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <circle cx="12" cy="7" r="4"></circle>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </svg>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      </div>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </nav>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            </div>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                <main class="cafe-content">
+  <!-- HOME TAB -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="carousel double-box">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide active">
+          <span class="ornament">✦ BANNER 01 ✦</span>
+          <h2>Honeydrop Official</h2>
+          <p>presented by afterglow entertainment</p>
+        </div>
+        <div class="carousel-slide">
+          <span class="ornament">ʚ♡ɞ BANNER 02 ʚ♡ɞ</span>
+          <h2>Play &amp; Collect Points</h2>
+          <p>Redeem points for albums in the shop</p>
+        </div>
+        <div class="carousel-slide">
+          <span class="ornament">✦ BANNER 03 ✦</span>
+          <h2>Meet the Members</h2>
+          <p>Explore member profiles and daily updates</p>
+        </div>
+      </div>
+      <button type="button" class="carousel-arrow prev" id="prevSlide" aria-label="Previous">&#10094;</button>
+      <button type="button" class="carousel-arrow next" id="nextSlide" aria-label="Next">&#10095;</button>
+      <div class="carousel-dots" id="carouselDots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+      </div>
+    </div>
+
+    <div class="steps-row">
+      <div class="step-card double-box">
+        <span class="step-num">Step 01</span>
+        <strong>Play Games</strong>
+      </div>
+      <div class="step-card double-box">
+        <span class="step-num">Step 02</span>
+        <strong>Earn Points</strong>
+      </div>
+      <div class="step-card double-box">
+        <span class="step-num">Step 03</span>
+        <strong>Buy Albums</strong>
+      </div>
+    </div>
+->
+     <div class="notices-box">
+      <h3 class="section-title">✦ Notices ✦</h3>
+
+      <div class="notice-card double-box">
+        <button class="notice-header" type="button">
+          <span class="notice-label">♡ [Notice]: <em>Notice Title Placeholder 01</em></span>
+          <span class="notice-meta">Dec 28 <span class="notice-arrow">▾</span></span>
+        </button>
+        <div class="notice-body">
+          <p>Notice details text placeholder 01.</p>
+        </div>
+      </div>
+
+      <div class="notice-card double-box">
+        <button class="notice-header" type="button">
+          <span class="notice-label">♡ [Notice]: <em>Notice Title Placeholder 02</em></span>
+          <span class="notice-meta">Dec 22 <span class="notice-arrow">▾</span></span>
+        </button>
+        <div class="notice-body">
+          <p>Notice details text placeholder 02.</p>
+        </div>
+      </div>
+
+      <div class="notice-card double-box">
+        <button class="notice-header" type="button">
+          <span class="notice-label">♡ [Notice]: <em>Notice Title Placeholder 03</em></span>
+          <span class="notice-meta">Dec 18 <span class="notice-arrow">▾</span></span>
+        </button>
+        <div class="notice-body">
+          <p>Notice details text placeholder 03.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- MEMBERS TAB -->
+  <section id="tab-members" class="tab-panel">
+    <div class="panel-intro">
+      <h3 class="section-title">ʚ♡ɞ Members ʚ♡ɞ</h3>
+      <p class="sub-note">Tap a member to view profile details</p>
+    </div>
+    <div class="members-pyramid" id="membersGrid"></div>
+  </section>
+
+  <!-- EXCLUSIVE FAN LETTER TAB -->
+  <section id="tab-fanletter" class="tab-panel">
+    <div class="letter-sheet double-box">
+      <button type="button" id="btnBackMembers" class="back-btn">← Back to Members</button>
+      <div class="letter-head">
+        <span class="ornament">ʚ♡ɞ</span>
+        <h3>Fan Letter</h3>
+        <p>To: <strong id="letterRecipientName">Member</strong></p>
+      </div>
+
+      <form id="fanLetterForm" class="cafe-form">
+        <label for="letterSender">Your Name</label>
+        <input type="text" id="letterSender" placeholder="Enter your name" required maxlength="30">
+
+        <label for="letterMessage">Message</label>
+        <textarea id="letterMessage" rows="4" placeholder="Write your message here..." required maxlength="300"></textarea>
+
+        <button type="submit" class="gold-btn">✦ Send Fan Letter ✦</button>
+      </form>
+      <p id="letterFeedback" class="status-msg"></p>
+    </div>
+  </section>
+
+  <!-- GAMES TAB -->
+    <!-- GAMES TAB -->
+  <section id="tab-games" class="tab-panel">
+    <div class="game-box double-box">
+      <span class="ornament">ʚ♡ɞ PRE-DEBUT ARCADE ʚ♡ɞ</span>
+      <h3 class="section-title">Earn Luvbee Points</h3>
+
+           <div class="game-thumbs-row">
+        <button type="button" class="game-thumb-card active" data-game="catch">
+          <div class="thumb-art has-img" style="background-image: url('https://postimg.cc');">
+            <span class="play-badge">▶</span>
+          </div>
+          <strong>Honey Catch</strong>
+          <small>+10 Luvbee pts</small>
+        </button>
+
+        <button type="button" class="game-thumb-card" data-game="memory">
+          <div class="thumb-art">
+            <span class="thumb-deco">♡ ♡</span>
+            <span class="play-badge">▶</span>
+          </div>
+          <strong>Member Memory</strong>
+          <small>+40 Luvbee pts</small>
+        </button>
+
+        <button type="button" class="game-thumb-card" data-game="quiz">
+          <div class="thumb-art">
+            <span class="thumb-deco">✦ ? ✦</span>
+            <span class="play-badge">▶</span>
+          </div>
+          <strong>Member Quiz</strong>
+          <small>+15 Luvbee pts</small>
+        </button>
+      </div>
+
+
+      <!-- GAME 1: HONEY DROP CATCH -->
+      <div id="mini-catch" class="mini-game-view active">
+        <div class="game-top">
+          <p class="sub-note" style="margin:0;">Catch drops (+10 Luvbee Points)</p>
+          <div class="score-pill"><span id="gameScore">0</span> Luvbee pts</div>
+        </div>
+        <div class="game-arena" id="gameArena">
+          <div class="game-overlay" id="gameOverlay">
+            <p>Catch falling honey drops before time runs out.</p>
+            <button type="button" id="btnStartGame" class="gold-btn">✦ Start Game ✦</button>
+          </div>
+          <div id="teacupPlayer" class="teacup">╰♡╯</div>
+        </div>
+        <div class="game-controls">
+          <button type="button" id="btnMoveLeft" class="ctrl-btn">◀ Left</button>
+          <span class="timer-pill">Time: <span id="gameTimer">20</span>s</span>
+          <button type="button" id="btnMoveRight" class="ctrl-btn">Right ▶</button>
+        </div>
+        <p id="gameStatusMsg" class="status-msg"></p>
+      </div>
+
+      <!-- GAME 2: MEMBER MEMORY MATCH -->
+      <div id="mini-memory" class="mini-game-view hidden">
+        <div class="game-top">
+          <p class="sub-note" style="margin:0;">Match all 5 members (+40 Luvbee pts)</p>
+          <button type="button" id="btnResetMemory" class="ctrl-btn" style="padding:4px 12px;font-size:0.75rem;">↻ Reset</button>
+        </div>
+        <div id="memoryGrid" class="memory-grid"></div>
+        <p id="memoryStatusMsg" class="status-msg"></p>
+      </div>
+
+      <!-- GAME 3: PRE-DEBUT MEMBER QUIZ -->
+      <div id="mini-quiz" class="mini-game-view hidden">
+        <p class="sub-note" id="quizQuestion">Question placeholder</p>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizStatusMsg" class="status-msg"></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MEDIA TAB -->
+  <section id="tab-media" class="tab-panel">
+    <div class="media-card double-box">
+      <h3 class="section-title">✦ Media ✦</h3>
+      <div class="track-item">
+        <span class="track-badge">01</span>
+        <div>
+          <strong>Release Placeholder 01</strong>
+          <p>Album / Single Description</p>
+        </div>
+      </div>
+      <div class="track-item">
+        <span class="track-badge">02</span>
+        <div>
+          <strong>Release Placeholder 02</strong>
+          <p>Album / Single Description</p>
+        </div>
+      </div>
+      <div class="track-item">
+        <span class="track-badge">03</span>
+        <div>
+          <strong>Release Placeholder 03</strong>
+          <p>Album / Single Description</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT TAB -->
+  <section id="tab-about" class="tab-panel">
+    <div class="about-card double-box">
+      <span class="ornament">ʚ♡ɞ</span>
+      <h3>About Honeydrop</h3>
+      <p><strong>Honeydrop</strong> is a 5-member group presented by <strong>afterglow entertainment</strong>.</p>
+      <div class="about-meta">
+        <p><strong>Agency:</strong> afterglow entertainment</p>
+        <p><strong>Members:</strong> 5</p>
+        <p><strong>Info:</strong> Group description placeholder</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="awning awning-bottom" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- MEMBER PROFILE MODAL -->
+<div id="memberModal" class="modal-backdrop hidden">
+  <div class="modal-card double-box">
+    <button type="button" class="modal-close" id="closeMemberModal">✕</button>
+    <div class="member-photo-box">
+      <div id="modalPhotoDisplay" class="photo-placeholder">
+        <span class="photo-ornament">ʚ♡ɞ</span>
+        <span id="modalPhotoCaption">Photo 1/3</span>
+      </div>
+      <div class="photo-dots" id="modalPhotoDots">
+        <span class="p-dot active"></span>
+        <span class="p-dot"></span>
+        <span class="p-dot"></span>
+      </div>
+    </div>
+
+    <h3 id="modalMemberName">Member Name</h3>
+    <span id="modalMemberPos" class="pos-pill">Position</span>
+
+    <div class="member-stats-grid">
+      <div class="mini-stat">
+        <span class="stat-label">Birthday</span>
+        <strong id="modalMemberBday">Jan 01</strong>
+      </div>
+      <div class="mini-stat">
+        <span class="stat-label">Rep Colour</span>
+        <strong><span id="modalColourDot" class="colour-dot"></span><span id="modalMemberColour">Gold</span></strong>
+      </div>
+      <div class="mini-stat">
+        <span class="stat-label">Rep Animal</span>
+        <strong id="modalMemberAnimal">Animal</strong>
+      </div>
+    </div>
+
+    <div class="daily-status-box">
+      <span class="stat-label">♡ Daily Status:</span>
+      <p id="modalDailyStatus">Status placeholder</p>
+    </div>
+
+    <button type="button" id="btnOpenFanLetter" class="gold-btn">✦ Send Fan Letter ✦</button>
+  </div>
+</div>
+
+<!-- SHOP MODAL -->
+<div id="shopModal" class="modal-backdrop hidden">
+  <div class="modal-card double-box">
+    <button type="button" class="modal-close" id="closeShopModal">✕</button>
+    <h3>✦ Album Shop ✦</h3>
+    <p class="sub-note">Your Balance: <strong id="shopBalance">0</strong> pts</p>
+    <div id="shopItemsList" class="shop-list"></div>
+    <p id="shopFeedback" class="status-msg"></p>
+  </div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div id="accountModal" class="modal-backdrop hidden">
+  <div class="modal-card double-box">
+    <button type="button" class="modal-close" id="closeAccountModal">✕</button>
+
+    <div id="authSection">
+      <div class="auth-tabs">
+        <button type="button" id="tabLoginBtn" class="auth-switch active">Log In</button>
+        <button type="button" id="tabSignupBtn" class="auth-switch">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="cafe-form">
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" placeholder="Enter username" required>
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" required>
+        <button type="submit" class="gold-btn">✦ Log In ✦</button>
+      </form>
+
+      <form id="signupForm" class="cafe-form hidden">
+        <div class="avatar-upload-wrap">
+          <label for="signupAvatar" class="avatar-preview" id="avatarPreview">
+            <span>♡<br>Photo</span>
+          </label>
+          <input type="file" id="signupAvatar" accept="image/*" hidden>
+        </div>
+
+        <label for="signupDisplay">Display Name</label>
+        <input type="text" id="signupDisplay" placeholder="Enter display name" required maxlength="24">
+        <label for="signupUser">Username</label>
+        <input type="text" id="signupUser" placeholder="Enter username" required maxlength="18">
+        <label for="signupPass">Password (min. 8 chars)</label>
+        <input type="password" id="signupPass" placeholder="Minimum 8 characters" minlength="8" required>
+        <label for="signupPassConfirm">Confirm Password</label>
+        <input type="password" id="signupPassConfirm" placeholder="Repeat password" minlength="8" required>
+        <button type="submit" class="gold-btn">✦ Get Verification Code ✦</button>
+      </form>
+
+      <div id="verifyBox" class="verify-box hidden">
+        <p class="sub-note">Your 6-digit verification code: <strong id="generatedCodeDisplay">000000</strong></p>
+        <label for="verifyCodeInput">Enter 6-Digit Code</label>
+        <input type="text" id="verifyCodeInput" maxlength="6" placeholder="123456">
+        <button type="button" id="btnVerifyCode" class="gold-btn">✦ Activate Pass ✦</button>
+      </div>
+
+      <p id="authFeedback" class="status-msg"></p>
+    </div>
+
+    <div id="passSection" class="pass-view hidden">
+      <span class="ornament">ʚ♡ɞ HONEYDROP PASS ʚ♡ɞ</span>
+      <div class="pass-header">
+        <img id="passAvatarImg" src="" alt="Avatar" class="pass-avatar">
+        <div>
+          <h3 id="passDisplayName">Display Name</h3>
+          <p id="passUsername" class="sub-note">@username</p>
+        </div>
+      </div>
+      <div class="pass-points">
+        <span>Available Points</span>
+        <strong id="passPoints">0 pts</strong>
+      </div>
+      <div class="pass-albums">
+        <span class="stat-label">Redeemed Albums:</span>
+        <ul id="passAlbumList" class="album-tags"></ul>
+      </div>
+      <button type="button" id="btnLogout" class="back-btn">Log Out</button>
+    </div>
+  </div>
+<!-- ACCOUNT MODAL -->
+<div id="accountModal" class="modal-backdrop hidden">
+  <div class="modal-card double-box">
+    <button type="button" class="modal-close" id="closeAccountModal">✕</button>
+
+    <div id="authSection">
+      <div class="auth-tabs">
+        <button type="button" id="tabLoginBtn" class="auth-switch active">Sign In</button>
+        <button type="button" id="tabSignupBtn" class="auth-switch">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="cafe-form auth-slide-in">
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" placeholder="Enter username" required>
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" required>
+        <button type="submit" class="gold-btn">✦ Sign In ✦</button>
+      </form>
+
+      <form id="signupForm" class="cafe-form hidden">
+        <div class="avatar-upload-wrap">
+          <label for="signupAvatar" class="avatar-preview" id="avatarPreview">
+            <span>♡<br>Photo</span>
+          </label>
+          <input type="file" id="signupAvatar" accept="image/*" hidden>
+        </div>
+
+        <label for="signupDisplay">Display Name</label>
+        <input type="text" id="signupDisplay" placeholder="Enter display name" required maxlength="24">
+        <label for="signupUser">Username</label>
+        <input type="text" id="signupUser" placeholder="Enter username" required maxlength="18">
+        <label for="signupPass">Password (min. 8 chars)</label>
+        <input type="password" id="signupPass" placeholder="Minimum 8 characters" minlength="8" required>
+        <label for="signupPassConfirm">Confirm Password</label>
+        <input type="password" id="signupPassConfirm" placeholder="Repeat password" minlength="8" required>
+        <button type="submit" class="gold-btn">✦ Get Verification Code ✦</button>
+      </form>
+
+      <div id="verifyBox" class="verify-box hidden">
+        <p class="sub-note">Your 6-digit verification code: <strong id="generatedCodeDisplay">000000</strong></p>
+        <label for="verifyCodeInput">Enter 6-Digit Code</label>
+        <input type="text" id="verifyCodeInput" maxlength="6" placeholder="123456">
+        <button type="button" id="btnVerifyCode" class="gold-btn">✦ Activate Pass ✦</button>
+      </div>
+
+      <p id="authFeedback" class="status-msg"></p>
+    </div>
+
+    <div id="passSection" class="pass-view hidden">
+      <span class="ornament">ʚ♡ɞ HONEYDROP PASS ʚ♡ɞ</span>
+      <div class="pass-header">
+        <img id="passAvatarImg" src="" alt="Avatar" class="pass-avatar">
+        <div>
+          <h3 id="passDisplayName">Display Name</h3>
+          <p id="passUsername" class="sub-note">@username</p>
+        </div>
+      </div>
+      <div class="pass-points">
+        <span>Available Points</span>
+        <strong id="passPoints">0 pts</strong>
+      </div>
+      <div class="pass-albums">
+        <span class="stat-label">Redeemed Albums:</span>
+        <ul id="passAlbumList" class="album-tags"></ul>
+      </div>
+      <button type="button" id="btnLogout" class="back-btn">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+
+  <script>
+    const navLinks = document.querySelectorAll('#hdNavLinks a');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+      e.preventDefault();
+          navLinks.forEach(item => item.classList.remove('active'));
+              link.classList.add('active');
+                });
+                });
+  // === ADD-ON: CUTE SPARKLE BURST ON TAB CLICK ===
+  const addonSymbols = ['✦', '♡', 'ʚɞ', '✧'];
+
+  document.querySelectorAll('#hdNavLinks a').forEach(link => {
+    link.addEventListener('click', () => {
+        link.classList.remove('active');
+            void link.offsetWidth;
+                link.classList.add('active');
+
+                    const rect = link.getBoundingClientRect();
+                        for (let i = 0; i < 4; i++) {
+                              const spark = document.createElement('span');
+                                    spark.textContent = addonSymbols[i % addonSymbols.length];
+                                          spark.style.position = 'fixed';
+                                                spark.style.left = `${rect.left + rect.width / 2 + (Math.random() - 0.5) * 26}px`;
+                                                      spark.style.top = `${rect.top + 4}px`;
+                                                            spark.style.fontSize = '0.75rem';
+                                                                  spark.style.fontWeight = '700';
+                                                                        spark.style.color = i % 2 === 0 ? '#6b4423' : '#c88a2b';
+                                                                              spark.style.pointerEvents = 'none';
+                                                                                    spark.style.zIndex = '9999';
+                                                                                          spark.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease';
+
+                                                                                                document.body.appendChild(spark);
+
+                                                                                                      requestAnimationFrame(() => {
+                                                                                                              const offsetX = (Math.random() - 0.5) * 34;
+                                                                                                                      const offsetY = -18 - Math.random() * 16;
+                                                                                                                              spark.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(1.1)`;
+                                                                                                                                      spark.style.opacity = '0';
+                                                                                                                                            });
+
+                                                                                                                                                  setTimeout(() => spark.remove(), 650);
+                                                                                                                                                      }
+                                                                                                                                                        });
+                                                                                                                                                        });
+ /* === ACCOUNT & HONEYDROP PASS SYSTEM === */
+const USERS_KEY = "honeydrop_users_v1";
+const SESSION_KEY = "honeydrop_session_v1";
+let pendingSignup = null;
+let uploadedAvatarData = "";
+
+function getUsers() {
+  return JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+function getCurrentUser() {
+  const uname = localStorage.getItem(SESSION_KEY);
+  const users = getUsers();
+  return uname && users[uname] ? users[uname] : null;
+}
+
+function generateSalt(len = 16) {
+  const bytes = new Uint8Array(len);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashPassword(password, salt) {
+  const data = new TextEncoder().encode(salt + ":" + password);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuffer), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+const accountModal = document.getElementById("accountModal");
+const authSection = document.getElementById("authSection");
+const passSection = document.getElementById("passSection");
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+const verifyBox = document.getElementById("verifyBox");
+const authFeedback = document.getElementById("authFeedback");
+
+const accountTrigger = document.getElementById("btnAccount") || document.querySelectorAll(".header-right button, .icon-btn, .circle-btn")[1];
+
+if (accountTrigger) {
+  accountTrigger.addEventListener("click", () => {
+    renderAccountView();
+    accountModal.classList.remove("hidden");
+  });
+}
+
+document.getElementById("closeAccountModal").addEventListener("click", () => {
+  accountModal.classList.add("hidden");
+});
+
+function triggerAuthAnim(el) {
+  el.classList.remove("auth-slide-in");
+  void el.offsetWidth;
+  el.classList.add("auth-slide-in");
+}
+
+document.getElementById("tabLoginBtn").addEventListener("click", () => {
+  document.getElementById("tabLoginBtn").classList.add("active");
+  document.getElementById("tabSignupBtn").classList.remove("active");
+  loginForm.classList.remove("hidden");
+  signupForm.classList.add("hidden");
+  verifyBox.classList.add("hidden");
+  authFeedback.textContent = "";
+  triggerAuthAnim(loginForm);
+});
+
+document.getElementById("tabSignupBtn").addEventListener("click", () => {
+  document.getElementById("tabSignupBtn").classList.add("active");
+  document.getElementById("tabLoginBtn").classList.remove("active");
+  signupForm.classList.remove("hidden");
+  loginForm.classList.add("hidden");
+  verifyBox.classList.add("hidden");
+  authFeedback.textContent = "";
+  triggerAuthAnim(signupForm);
+});
+document.getElementById("signupAvatar").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    uploadedAvatarData = reader.result;
+    const preview = document.getElementById("avatarPreview");
+    preview.innerHTML = `<img src="${uploadedAvatarData}" alt="Preview" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+  };
+  reader.readAsDataURL(file);
+});
+
+signupForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const displayName = document.getElementById("signupDisplay").value.trim();
+  const username = document.getElementById("signupUser").value.trim().toLowerCase();
+  const pass = document.getElementById("signupPass").value;
+  const passConfirm = document.getElementById("signupPassConfirm").value;
+
+  const users = getUsers();
+  if (users[username]) {
+    authFeedback.textContent = "Username is already taken.";
+    return;
+  }
+  if (pass.length < 8 || pass !== passConfirm) {
+    authFeedback.textContent = "Passwords must match and be at least 8 characters.";
+    return;
+  }
+
+  const salt = generateSalt();
+  const hash = await hashPassword(pass, salt);
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+
+  pendingSignup = {
+    username,
+    displayName,
+    salt,
+    hash,
+    avatar: uploadedAvatarData,
+    points: 0,
+    albums: [],
+    code
+  };
+
+  document.getElementById("generatedCodeDisplay").textContent = code;
+  signupForm.classList.add("hidden");
+  verifyBox.classList.remove("hidden");
+  triggerAuthAnim(verifyBox);
+  authFeedback.textContent = "Enter the 6-digit code above to activate your pass.";
+});
+document.getElementById("btnVerifyCode").addEventListener("click", () => {
+  if (!pendingSignup) return;
+  const entered = document.getElementById("verifyCodeInput").value.trim();
+  if (entered !== pendingSignup.code) {
+    authFeedback.textContent = "Invalid verification code.";
+    return;
+  }
+
+  const users = getUsers();
+  const { code, ...newUser } = pendingSignup;
+  users[newUser.username] = newUser;
+  saveUsers(users);
+  localStorage.setItem(SESSION_KEY, newUser.username);
+
+  pendingSignup = null;
+  signupForm.reset();
+  document.getElementById("verifyCodeInput").value = "";
+  authFeedback.textContent = "";
+  renderAccountView();
+});
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const username = document.getElementById("loginUser").value.trim().toLowerCase();
+  const pass = document.getElementById("loginPass").value;
+  const users = getUsers();
+  const user = users[username];
+
+  if (!user) {
+    authFeedback.textContent = "Account not found.";
+    return;
+  }
+
+  const checkHash = await hashPassword(pass, user.salt);
+  if (checkHash !== user.hash) {
+    authFeedback.textContent = "Incorrect password.";
+    return;
+  }
+
+  localStorage.setItem(SESSION_KEY, username);
+  loginForm.reset();
+  authFeedback.textContent = "";
+  renderAccountView();
+});
+
+const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='80' height='80'><rect width='80' height='80' fill='%23f7eae4'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='24' fill='%238c5c47'>♡</text></svg>";
+
+function renderAccountView() {
+  const user = getCurrentUser();
+  if (!user) {
+    authSection.classList.remove("hidden");
+    passSection.classList.add("hidden");
+    return;
+  }
+
+  authSection.classList.add("hidden");
+  passSection.classList.remove("hidden");
+
+  document.getElementById("passAvatarImg").src = user.avatar || DEFAULT_AVATAR;
+  document.getElementById("passDisplayName").textContent = user.displayName;
+  document.getElementById("passUsername").textContent = "@" + user.username;
+  document.getElementById("passPoints").textContent = user.points + " pts";
+
+  const list = document.getElementById("passAlbumList");
+  list.innerHTML = "";
+  if (!user.albums || user.albums.length === 0) {
+    list.innerHTML = "<li>No albums redeemed yet</li>";
+  } else {
+    user.albums.forEach(album => {
+      const li = document.createElement("li");
+      li.textContent = "✦ " + album;
+      list.appendChild(li);
+    });
+  }
+}
+
+document.getElementById("btnLogout").addEventListener("click", () => {
+  localStorage.removeItem(SESSION_KEY);
+  renderAccountView();
+});
+
+renderAccountView();
+/* === HEADER PROFILE ICON CLICK FIX === */
+document.querySelectorAll("header button, header a").forEach((el) => {
+  const txt = (el.getAttribute("aria-label") || el.getAttribute("title") || el.innerHTML || "").toLowerCase();
+  if (txt.includes("account") || txt.includes("profile") || txt.includes("user") || el.querySelector("circle")) {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      renderAccountView();
+      document.getElementById("accountModal").classList.remove("hidden");
+    });
+  }
+});
+/* === AUTO REMOVE PFP ADD-ON === */
+(function () {
+  const input = document.getElementById("signupAvatar");
+  const preview = document.getElementById("avatarPreview");
+  if (!input || !preview) return;
+
+  const removeBtn = document.createElement("button");
+  removeBtn.type = "button";
+  removeBtn.textContent = "✕ Remove Photo";
+  removeBtn.style.cssText = "display:none;margin:4px auto 6px;padding:3px 10px;border-radius:999px;border:1px solid #b8846c;background:#f7eae4;color:#6e4534;font-size:0.72rem;font-weight:700;cursor:pointer;";
+  preview.parentNode.appendChild(removeBtn);
+
+  input.addEventListener("change", () => {
+    removeBtn.style.display = input.files && input.files[0] ? "inline-block" : "none";
+  });
+
+  removeBtn.addEventListener("click", () => {
+    uploadedAvatarData = "";
+    input.value = "";
+    preview.innerHTML = "<span>♡<br>Photo</span>";
+    removeBtn.style.display = "none";
+  });
+})();
+/* === REMOVE DUPLICATE OLD SIGN-IN ON PAGE === */
+(function () {
+  document.querySelectorAll("form, section, div").forEach((el) => {
+    if (el.closest("#accountModal") || el.closest("header") || el.closest("nav")) return;
+    const hasLoginBtn = Array.from(el.children).some(
+      (c) => /^(sign in|log in)$/i.test((c.textContent || "").trim()) && (c.tagName === "BUTTON" || c.tagName === "H2" || c.tagName === "H3")
+    );
+    if (hasLoginBtn) el.remove();
+  });
+})();
+/* === RE-WRAP & HIDE LOOSE AUTH SECTION === */
+(function () {
+  const modal = document.getElementById("accountModal");
+  const auth = document.getElementById("authSection");
+  if (modal) modal.classList.add("hidden");
+  if (auth && !auth.closest("#accountModal") && modal) {
+    const card = modal.querySelector(".modal-card");
+    if (card) card.prepend(auth);
+  }
+})();
+/* === AUTO-WRAP INTO MODAL IF MISSING === */
+setTimeout(() => {
+  if (!document.getElementById("accountModal")) {
+    const auth = document.getElementById("authSection");
+    if (auth) {
+      const wrap = document.createElement("div");
+      wrap.id = "accountModal";
+      wrap.className = "modal-backdrop hidden";
+      wrap.innerHTML = `<div class="modal-card double-box"><button type="button" class="modal-close" id="closeAccountModal">✕</button></div>`;
+      wrap.querySelector(".modal-card").appendChild(auth);
+      document.body.appendChild(wrap);
+      document.getElementById("closeAccountModal").onclick = () => wrap.classList.add("hidden");
+    }
+  }
+}, 120);
+/* === LUVBEE POINTS HELPER & NEW MINI GAMES === */
+function awardLuvbeePoints(amount, msgEl) {
+  const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+  if (user) {
+    const users = getUsers();
+    users[user.username].points += amount;
+    saveUsers(users);
+    if (msgEl) msgEl.textContent = `✦ +${amount} Luvbee Points added to your pass! ✦`;
+  } else if (msgEl) {
+    msgEl.textContent = `✦ Earned ${amount} Luvbee Points (Sign in to save!) ✦`;
+  }
+}
+
+// Umschalten zwischen den 3 Spielen
+document.querySelectorAll(".game-tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".game-tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".mini-game-view").forEach((v) => v.classList.add("hidden"));
+    document.getElementById("mini-" + btn.dataset.game)?.classList.remove("hidden");
+  });
+});
+
+// GAME 2: MEMBER MEMORY MATCH
+let memFlipped = [], memMatched = 0;
+function initMemoryGame() {
+  const grid = document.getElementById("memoryGrid");
+  if (!grid || typeof MEMBERS_DATA === "undefined") return;
+  grid.innerHTML = "";
+  memFlipped = []; memMatched = 0;
+  document.getElementById("memoryStatusMsg").textContent = "";
+
+  const deck = [...MEMBERS_DATA, ...MEMBERS_DATA]
+    .map((m) => ({ name: m.name, animal: m.animal }))
+    .sort(() => Math.random() - 0.5);
+
+  deck.forEach((card) => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "mem-card";
+    el.textContent = "ʚ♡ɞ";
+    el.addEventListener("click", () => {
+      if (el.classList.contains("flipped") || el.classList.contains("matched") || memFlipped.length >= 2) return;
+      el.classList.add("flipped");
+      el.textContent = card.name;
+      memFlipped.push({ el, name: card.name });
+
+      if (memFlipped.length === 2) {
+        const [a, b] = memFlipped;
+        if (a.name === b.name) {
+          a.el.classList.add("matched");
+          b.el.classList.add("matched");
+          memFlipped = [];
+          memMatched++;
+          if (memMatched === 5) awardLuvbeePoints(40, document.getElementById("memoryStatusMsg"));
+        } else {
+          setTimeout(() => {
+            a.el.classList.remove("flipped"); a.el.textContent = "ʚ♡ɞ";
+            b.el.classList.remove("flipped"); b.el.textContent = "ʚ♡ɞ";
+            memFlipped = [];
+          }, 650);
+        }
+      }
+    });
+    grid.appendChild(el);
+  });
+}
+document.getElementById("btnResetMemory")?.addEventListener("click", initMemoryGame);
+initMemoryGame();
+
+// GAME 3: PRE-DEBUT MEMBER QUIZ
+let quizIdx = 0;
+function renderQuiz() {
+  const qEl = document.getElementById("quizQuestion");
+  const optEl = document.getElementById("quizOptions");
+  if (!qEl || !optEl || typeof MEMBERS_DATA === "undefined") return;
+
+  const target = MEMBERS_DATA[quizIdx % MEMBERS_DATA.length];
+  qEl.textContent = `Which member has the Rep Animal "${target.animal}"?`;
+  optEl.innerHTML = "";
+
+  MEMBERS_DATA.forEach((m) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quiz-opt-btn";
+    btn.textContent = m.name;
+    btn.addEventListener("click", () => {
+      const msg = document.getElementById("quizStatusMsg");
+      if (m.name === target.name) {
+        awardLuvbeePoints(15, msg);
+        quizIdx++;
+        setTimeout(renderQuiz, 900);
+      } else {
+        msg.textContent = "Not quite — try again! ♡";
+      }
+    });
+    optEl.appendChild(btn);
+  });
+}
+renderQuiz();
+/* === UNIVERSAL NAV TAB SWITCHER FIX === */
+document.addEventListener("click", (e) => {
+  const navBtn = e.target.closest("nav a, nav button, .nav-link, .tab-btn, .nav-tab");
+  if (!navBtn) return;
+
+  const raw = (navBtn.dataset.tab || navBtn.textContent || "").toLowerCase();
+  const tabs = ["home", "members", "games", "media", "about"];
+  const matched = tabs.find((t) => raw.includes(t));
+
+  if (matched) {
+    e.preventDefault();
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      panel.classList.remove("active");
+    });
+    const targetPanel = document.getElementById("tab-" + matched);
+    if (targetPanel) {
+      targetPanel.classList.add("active");
+    }
+  }
+}, true);
+/* === AUTO GAME THUMBNAILS ADD-ON === */
+(function () {
+  const row = document.querySelector(".game-thumbs-row");
+  if (!row) return;
+
+  row.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;";
+
+  const cards = row.querySelectorAll(".game-thumb-card");
+  cards.forEach((card, idx) => {
+    card.style.cssText = "background:#fffaf7;border:1.5px solid #cfa38c;border-radius:16px;padding:6px;text-align:center;cursor:pointer;color:#573728;display:flex;flex-direction:column;align-items:center;";
+    if (idx === 0) card.style.background = "#f7eae4";
+
+    const art = card.querySelector(".thumb-art");
+    if (art) {
+      art.style.cssText = "position:relative;width:100%;height:68px;border-radius:12px;background:#f6e7e2;border:1px solid #b8846c;display:flex;align-items:center;justify-content:center;margin-bottom:6px;overflow:hidden;";
+      if (idx === 0 && !art.querySelector("img")) {
+        const img = document.createElement("img");
+        img.src = "https://postimg.cc" + encodeURIComponent("ʚ-ɞ") + ".png";
+        img.alt = "Honey Drop Catch";
+        img.style.cssText = "width:100%;height:100%;object-fit:contain;";
+        art.prepend(img);
+      }
+    }
+
+    const play = card.querySelector(".play-badge");
+    if (play) {
+      play.style.cssText = "position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(140,92,71,0.8);color:#fffdfb;display:flex;align-items:center;justify-content:center;font-size:0.72rem;padding-left:2px;box-shadow:0 2px 6px rgba(0,0,0,0.2);";
+    }
+
+    card.addEventListener("click", () => {
+      cards.forEach((c) => {
+        c.classList.remove("active");
+        c.style.background = "#fffaf7";
+        c.style.borderColor = "#cfa38c";
+      });
+      card.classList.add("active");
+      card.style.background = "#f7eae4";
+      card.style.borderColor = "#8c5c47";
+
+      document.querySelectorAll(".mini-game-view").forEach((v) => v.classList.add("hidden"));
+      document.getElementById("mini-" + card.dataset.game)?.classList.remove("hidden");
+    });
+  });
+})();
+/* === CLEAN IMAGE URL FIX === */
+(function () {
+  const img = document.querySelector(".game-thumb-card[data-game='catch'] img");
+  if (img) {
+    img.src = "https://i.postimg.cc/SxLSjw9m/honey.png";
+  }
+})();
+/* === GAME POP-UP MODAL ADD-ON === */
+(function () {
+  const views = document.querySelectorAll(".mini-game-view");
+  const cards = document.querySelectorAll(".game-thumb-card");
+  if (!views.length || !cards.length) return;
+
+  // Pop-up-Fenster im gleichen Style erstellen
+  const gameModal = document.createElement("div");
+  gameModal.id = "gamePlayModal";
+  gameModal.className = "modal-backdrop hidden";
+  gameModal.innerHTML = `
+    <div class="modal-card double-box" style="max-width:380px;">
+      <button type="button" class="modal-close" id="closeGamePlayModal">✕</button>
+      <div id="gameModalSlot"></div>
+    </div>
+  `;
+  document.body.appendChild(gameModal);
+
+  const slot = document.getElementById("gameModalSlot");
+
+  // Alle 3 Spiel-Container ins Pop-up verschieben und zunächst ausblenden
+  views.forEach((v) => {
+    v.classList.add("hidden");
+    slot.appendChild(v);
+  });
+
+  // Beim Klick auf eine Thumbnail-Karte das Pop-up mit dem jeweiligen Spiel öffnen
+  cards.forEach((card) => {
+    card.addEventListener("click", () => {
+      views.forEach((v) => v.classList.add("hidden"));
+      const targetGame = document.getElementById("mini-" + card.dataset.game);
+      if (targetGame) {
+        targetGame.classList.remove("hidden");
+        gameModal.classList.remove("hidden");
+      }
+    });
+  });
+
+  // Schließen-Button im Pop-up
+  document.getElementById("closeGamePlayModal").addEventListener("click", () => {
+    gameModal.classList.add("hidden");
+    views.forEach((v) => v.classList.add("hidden"));
+  });
+})();
+/* === MAKE HONEY CATCH PLAYABLE IN POP-UP === */
+(function () {
+  const startBtn = document.getElementById("btnStartGame");
+  const overlay = document.getElementById("gameOverlay");
+  const arena = document.getElementById("gameArena");
+  const cup = document.getElementById("teacupPlayer");
+  const scoreEl = document.getElementById("gameScore");
+  const timerEl = document.getElementById("gameTimer");
+  const msgEl = document.getElementById("gameStatusMsg");
+  if (!startBtn || !arena || !cup) return;
+
+  let posX = 50;
+  let score = 0;
+  let timeLeft = 20;
+  let active = false;
+  let spawnId = null;
+  let tickId = null;
+
+  function setCup(x) {
+    posX = Math.max(12, Math.min(88, x));
+    cup.style.left = posX + "%";
+  }
+
+  // Buttons Links / Rechts
+  document.getElementById("btnMoveLeft").onclick = () => setCup(posX - 14);
+  document.getElementById("btnMoveRight").onclick = () => setCup(posX + 14);
+
+  // Direkt im Spielfeld tippen oder ziehen (super auf dem Handy)
+  arena.addEventListener("pointermove", (e) => {
+    if (!active) return;
+    const rect = arena.getBoundingClientRect();
+    setCup(((e.clientX - rect.left) / rect.width) * 100);
+  });
+
+  startBtn.onclick = () => {
+    if (active) return;
+    active = true;
+    score = 0;
+    timeLeft = 20;
+    scoreEl.textContent = "0";
+    timerEl.textContent = "20";
+    msgEl.textContent = "";
+    overlay.classList.add("hidden");
+    arena.querySelectorAll(".falling-drop").forEach((d) => d.remove());
+
+    spawnId = setInterval(() => {
+      const drop = document.createElement("div");
+      drop.className = "falling-drop";
+      drop.textContent = "✦";
+      const dropX = 12 + Math.random() * 76;
+      drop.style.left = dropX + "%";
+      arena.appendChild(drop);
+
+      let y = 0;
+      const fallId = setInterval(() => {
+        if (!active) { drop.remove(); clearInterval(fallId); return; }
+        y += 6;
+        drop.style.top = y + "px";
+
+        if (y >= 170 && Math.abs(dropX - posX) < 16) {
+          score += 10;
+          scoreEl.textContent = score;
+          drop.remove();
+          clearInterval(fallId);
+        } else if (y > 220) {
+          drop.remove();
+          clearInterval(fallId);
+        }
+      }, 35);
+    }, 650);
+
+    tickId = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(spawnId);
+        clearInterval(tickId);
+        active = false;
+        overlay.classList.remove("hidden");
+        if (typeof awardLuvbeePoints === "function") {
+          awardLuvbeePoints(score, msgEl);
+        } else {
+          msgEl.textContent = `✦ Score: ${score} Luvbee Points! ✦`;
+        }
+      }
+    }, 1000);
+  };
+
+  // Timer sauber stoppen, falls das Pop-up vorzeitig geschlossen wird
+  document.getElementById("closeGamePlayModal")?.addEventListener("click", () => {
+    clearInterval(spawnId);
+    clearInterval(tickId);
+    active = false;
+    overlay.classList.remove("hidden");
+  });
+})();
+/* === ADMIN DASHBOARD STORAGE & HOOKS === */
+const ADMIN_PIN = "1234";
+const CUSTOM_NOTICES_KEY = "honeydrop_notices_v1";
+const FAN_LETTERS_KEY = "honeydrop_letters_v1";
+const MEMBER_OVERRIDES_KEY = "honeydrop_members_v1";
+
+// Gespeicherte Member-Änderungen beim Laden anwenden
+(function applyMemberOverrides() {
+  if (typeof MEMBERS_DATA === "undefined") return;
+  const saved = JSON.parse(localStorage.getItem(MEMBER_OVERRIDES_KEY) || "{}");
+  MEMBERS_DATA.forEach((m, i) => {
+    if (saved[i]) Object.assign(m, saved[i]);
+  });
+  const grid = document.getElementById("membersGrid");
+  if (grid && Object.keys(saved).length) {
+    grid.innerHTML = "";
+    MEMBERS_DATA.forEach((m, idx) => {
+      const item = document.createElement("div");
+      item.className = "member-item";
+      item.innerHTML = `<span class="member-bow">ʚ♡ɞ</span><div class="member-ring">0${idx + 1}</div><span class="member-name-label">${m.name}</span>`;
+      item.addEventListener("click", () => openMemberModal(m));
+      grid.appendChild(item);
+    });
+  }
+})();
+
+// Gespeicherte Admin-Notices auf dem Home-Tab anzeigen
+function renderCustomNotices() {
+  const box = document.querySelector(".notices-box");
+  if (!box) return;
+  box.querySelectorAll(".custom-admin-notice").forEach((n) => n.remove());
+  const notices = JSON.parse(localStorage.getItem(CUSTOM_NOTICES_KEY) || "[]");
+  notices.forEach((n) => {
+    const card = document.createElement("div");
+    card.className = "notice-card double-box custom-admin-notice";
+    card.innerHTML = `
+      <button class="notice-header" type="button">
+        <span class="notice-label">♡ [Notice]: <em>${n.title}</em></span>
+        <span class="notice-meta">${n.date} <span class="notice-arrow">▾</span></span>
+      </button>
+      <div class="notice-body"><p>${n.text}</p></div>
+    `;
+    card.querySelector(".notice-header").addEventListener("click", () => {
+      card.classList.toggle("open");
+      const arr = card.querySelector(".notice-arrow");
+      if (arr) arr.textContent = card.classList.contains("open") ? "▴" : "▾";
+    });
+    box.insertBefore(card, box.children[1] || null);
+  });
+}
+renderCustomNotices();
+
+// Fan-Letters beim Absenden fürs Admin-Postfach speichern
+document.getElementById("fanLetterForm")?.addEventListener("submit", () => {
+  const to = document.getElementById("letterRecipientName")?.textContent || "Member";
+  const from = document.getElementById("letterSender")?.value.trim();
+  const msg = document.getElementById("letterMessage")?.value.trim();
+  if (!from || !msg) return;
+  const letters = JSON.parse(localStorage.getItem(FAN_LETTERS_KEY) || "[]");
+  letters.unshift({ to, from, msg, date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }) });
+  localStorage.setItem(FAN_LETTERS_KEY, JSON.stringify(letters));
+}, true);
+/* === ADMIN MODAL UI & TRIGGER === */
+(function () {
+  const modal = document.createElement("div");
+  modal.id = "adminModal";
+  modal.className = "modal-backdrop hidden";
+  modal.innerHTML = `
+    <div class="modal-card double-box" style="max-width:380px;text-align:left;">
+      <button type="button" class="modal-close" id="closeAdminModal">✕</button>
+      <h3 style="text-align:center;margin-bottom:8px;">✦ Afterglow Admin ✦</h3>
+
+      <div id="adminPinGate" class="cafe-form">
+        <label>Staff PIN</label>
+        <input type="password" id="adminPinInput" placeholder="Enter PIN (1234)" maxlength="8">
+        <button type="button" id="btnUnlockAdmin" class="gold-btn">✦ Unlock Dashboard ✦</button>
+        <p id="adminPinMsg" class="status-msg"></p>
+      </div>
+
+      <div id="adminPanelBody" class="hidden">
+        <div class="auth-tabs" style="display:flex;justify-content:center;gap:4px;margin-bottom:10px;">
+          <button type="button" class="auth-switch active" data-adm="notices">Notices</button>
+          <button type="button" class="auth-switch" data-adm="members">Members</button>
+          <button type="button" class="auth-switch" data-adm="letters">Letters</button>
+          <button type="button" class="auth-switch" data-adm="points">Points</button>
+        </div>
+
+        <div id="adm-notices" class="adm-view cafe-form">
+          <input type="text" id="admNoticeTitle" placeholder="Notice title">
+          <input type="text" id="admNoticeDate" placeholder="Date (e.g. Dec 29)">
+          <textarea id="admNoticeText" rows="2" placeholder="Notice content..."></textarea>
+          <button type="button" id="btnAddNotice" class="gold-btn">✦ Publish Notice ✦</button>
+          <button type="button" id="btnClearNotices" class="back-btn" style="margin-top:4px;">Clear Custom Notices</button>
+        </div>
+
+        <div id="adm-members" class="adm-view cafe-form hidden">
+          <select id="admMemberSelect" style="padding:8px;border-radius:12px;border:1.5px solid #cfa38c;background:#fffdfb;"></select>
+          <input type="text" id="admMemName" placeholder="Stage Name">
+          <input type="text" id="admMemPos" placeholder="Position">
+          <input type="text" id="admMemStatus" placeholder="Daily Status">
+          <button type="button" id="btnSaveMember" class="gold-btn">✦ Update Member ✦</button>
+        </div>
+
+        <div id="adm-letters" class="adm-view hidden">
+          <div id="admLettersList" style="max-height:180px;overflow-y:auto;font-size:0.8rem;"></div>
+        </div>
+
+        <div id="adm-points" class="adm-view cafe-form hidden">
+          <input type="text" id="admPointUser" placeholder="Username (lowercase)">
+          <input type="number" id="admPointAmount" placeholder="Luvbee Points (e.g. 100)">
+          <button type="button" id="btnGivePoints" class="gold-btn">✦ Add Luvbee Points ✦</button>
+        </div>
+
+        <p id="adminFeedback" class="status-msg"></p>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  // Trigger 1: 5x auf den Header-Titel tippen
+  let taps = 0, tapTimer = null;
+  document.querySelector("header")?.addEventListener("click", (e) => {
+    if (e.target.closest("button, a")) return;
+    taps++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { taps = 0; }, 1200);
+    if (taps >= 5) { taps = 0; modal.classList.remove("hidden"); }
+  });
+
+  // Trigger 2: Kleiner Staff-Button unten
+  const staffBtn = document.createElement("button");
+  staffBtn.type = "button";
+  staffBtn.textContent = "✦ Staff Admin ✦";
+  staffBtn.style.cssText = "display:block;margin:10px auto 0;background:transparent;border:none;color:#9e6b55;font-size:0.72rem;cursor:pointer;";
+  staffBtn.onclick = () => modal.classList.remove("hidden");
+  document.body.appendChild(staffBtn);
+
+  document.getElementById("closeAdminModal").onclick = () => modal.classList.add("hidden");
+})();
+/* === ADMIN ACTIONS LOGIC === */
+(function () {
+  const feedback = () => document.getElementById("adminFeedback");
+
+  document.getElementById("btnUnlockAdmin")?.addEventListener("click", () => {
+    const val = document.getElementById("adminPinInput").value.trim();
+    if (val === ADMIN_PIN) {
+      document.getElementById("adminPinGate").classList.add("hidden");
+      document.getElementById("adminPanelBody").classList.remove("hidden");
+      loadAdminData();
+    } else {
+      document.getElementById("adminPinMsg").textContent = "Wrong PIN.";
+    }
+  });
+
+  document.querySelectorAll("[data-adm]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-adm]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".adm-view").forEach((v) => v.classList.add("hidden"));
+      document.getElementById("adm-" + btn.dataset.adm)?.classList.remove("hidden");
+      feedback().textContent = "";
+      loadAdminData();
+    });
+  });
+
+  function loadAdminData() {
+    const sel = document.getElementById("admMemberSelect");
+    if (sel && typeof MEMBERS_DATA !== "undefined" && !sel.options.length) {
+      MEMBERS_DATA.forEach((m, i) => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `0${i + 1} - ${m.name}`;
+        sel.appendChild(opt);
+      });
+      sel.onchange = () => {
+        const m = MEMBERS_DATA[sel.value];
+        document.getElementById("admMemName").value = m.name;
+        document.getElementById("admMemPos").value = m.pos;
+        document.getElementById("admMemStatus").value = m.status;
+      };
+      sel.onchange();
+    }
+
+    const box = document.getElementById("admLettersList");
+    if (box) {
+      const letters = JSON.parse(localStorage.getItem(FAN_LETTERS_KEY) || "[]");
+      box.innerHTML = letters.length
+        ? letters.map((l) => `<div style="padding:6px;border-bottom:1px dashed #cfa38c;"><strong>To ${l.to}</strong> from ${l.from} (${l.date}):<br>${l.msg}</div>`).join("")
+        : "<p class='sub-note'>No fan letters yet.</p>";
+    }
+  }
+
+  document.getElementById("btnAddNotice")?.addEventListener("click", () => {
+    const title = document.getElementById("admNoticeTitle").value.trim();
+    const date = document.getElementById("admNoticeDate").value.trim() || "New";
+    const text = document.getElementById("admNoticeText").value.trim();
+    if (!title || !text) return;
+    const notices = JSON.parse(localStorage.getItem(CUSTOM_NOTICES_KEY) || "[]");
+    notices.unshift({ title, date, text });
+    localStorage.setItem(CUSTOM_NOTICES_KEY, JSON.stringify(notices));
+    renderCustomNotices();
+    feedback().textContent = "✦ Notice published! ✦";
+  });
+
+  document.getElementById("btnClearNotices")?.addEventListener("click", () => {
+    localStorage.removeItem(CUSTOM_NOTICES_KEY);
+    renderCustomNotices();
+    feedback().textContent = "Custom notices cleared.";
+  });
+
+  document.getElementById("btnSaveMember")?.addEventListener("click", () => {
+    const idx = document.getElementById("admMemberSelect").value;
+    const name = document.getElementById("admMemName").value.trim();
+    const pos = document.getElementById("admMemPos").value.trim();
+    const status = document.getElementById("admMemStatus").value.trim();
+    if (!name) return;
+    const saved = JSON.parse(localStorage.getItem(MEMBER_OVERRIDES_KEY) || "{}");
+    saved[idx] = { name, pos, status };
+    localStorage.setItem(MEMBER_OVERRIDES_KEY, JSON.stringify(saved));
+    Object.assign(MEMBERS_DATA[idx], saved[idx]);
+    document.querySelectorAll(".member-name-label")[idx].textContent = name;
+    feedback().textContent = "✦ Member updated! ✦";
+  });
+
+  document.getElementById("btnGivePoints")?.addEventListener("click", () => {
+    const u = document.getElementById("admPointUser").value.trim().toLowerCase();
+    const amt = Number(document.getElementById("admPointAmount").value);
+    const users = typeof getUsers === "function" ? getUsers() : {};
+    if (!users[u] || !amt) { feedback().textContent = "User not found or invalid amount."; return; }
+    users[u].points += amt;
+    saveUsers(users);
+    feedback().textContent = `✦ Added ${amt} Luvbee Points to @${u}! ✦`;
+  });
+})();
+/* === ADMIN ACCOUNTS & PROFILE BUTTON ADD-ON === */
+(async function initAdminAccounts() {
+  if (typeof getUsers !== "function" || typeof hashPassword !== "function") return;
+
+  // Legt einmalig den Start-Admin an (admin / afterglow2026), falls noch keiner existiert
+  const users = getUsers();
+  const hasAdmin = Object.values(users).some((u) => u.isAdmin);
+  if (!hasAdmin) {
+    const salt = generateSalt();
+    const hash = await hashPassword("afterglow2026", salt);
+    users["admin"] = {
+      username: "admin",
+      displayName: "Afterglow Admin",
+      salt,
+      hash,
+      avatar: "",
+      points: 999,
+      albums: [],
+      isAdmin: true
+    };
+    saveUsers(users);
+  }
+
+  // Zeigt den Admin-Dashboard-Button im Profil an, wenn ein Admin eingeloggt ist
+  const origRender = window.renderAccountView;
+  window.renderAccountView = function () {
+    if (typeof origRender === "function") origRender();
+    const passSec = document.getElementById("passSection");
+    if (!passSec) return;
+
+    let dashBtn = document.getElementById("btnProfileAdminDash");
+    if (!dashBtn) {
+      dashBtn = document.createElement("button");
+      dashBtn.type = "button";
+      dashBtn.id = "btnProfileAdminDash";
+      dashBtn.className = "gold-btn";
+      dashBtn.style.cssText = "width:100%;margin-bottom:8px;";
+      dashBtn.textContent = "✦ Admin Dashboard ✦";
+      const logoutBtn = document.getElementById("btnLogout");
+      passSec.insertBefore(dashBtn, logoutBtn || null);
+
+      dashBtn.addEventListener("click", () => {
+        document.getElementById("accountModal")?.classList.add("hidden");
+        document.getElementById("adminPinGate")?.classList.add("hidden");
+        document.getElementById("adminPanelBody")?.classList.remove("hidden");
+        document.getElementById("adminModal")?.classList.remove("hidden");
+      });
+    }
+
+    const cur = getCurrentUser();
+    dashBtn.style.display = cur && cur.isAdmin ? "block" : "none";
+  };
+
+  window.renderAccountView();
+})();
+/* === CREATE NEW ADMIN ACCOUNTS TAB === */
+(function addCreateAdminTab() {
+  const panelBody = document.getElementById("adminPanelBody");
+  const tabsRow = panelBody?.querySelector(".auth-tabs");
+  if (!panelBody || !tabsRow) return;
+
+  // Neuen Tab-Button "Admins" hinzufügen
+  const adminTabBtn = document.createElement("button");
+  adminTabBtn.type = "button";
+  adminTabBtn.className = "auth-switch";
+  adminTabBtn.dataset.adm = "admins";
+  adminTabBtn.textContent = "Admins";
+  tabsRow.appendChild(adminTabBtn);
+
+  // Formular zum Erstellen neuer Admin-Accounts einfügen
+  const view = document.createElement("div");
+  view.id = "adm-admins";
+  view.className = "adm-view cafe-form hidden";
+  view.innerHTML = `
+    <input type="text" id="newAdmDisplay" placeholder="Admin Display Name" maxlength="24">
+    <input type="text" id="newAdmUser" placeholder="New Admin Username" maxlength="18">
+    <input type="password" id="newAdmPass" placeholder="Password (min. 8 chars)" minlength="8">
+    <button type="button" id="btnCreateAdminAcc" class="gold-btn">✦ Create Admin Account ✦</button>
+    <div id="adminListBox" style="margin-top:8px;font-size:0.78rem;color:#6e4534;"></div>
+  `;
+  panelBody.insertBefore(view, document.getElementById("adminFeedback"));
+
+  function refreshAdminList() {
+    const box = document.getElementById("adminListBox");
+    if (!box) return;
+    const admins = Object.values(getUsers()).filter((u) => u.isAdmin);
+    box.innerHTML = "<strong>Active Admins:</strong> " + admins.map((a) => `@${a.username}`).join(", ");
+  }
+
+  adminTabBtn.addEventListener("click", () => {
+    panelBody.querySelectorAll("[data-adm]").forEach((b) => b.classList.remove("active"));
+    adminTabBtn.classList.add("active");
+    panelBody.querySelectorAll(".adm-view").forEach((v) => v.classList.add("hidden"));
+    view.classList.remove("hidden");
+    refreshAdminList();
+  });
+
+  document.getElementById("btnCreateAdminAcc").addEventListener("click", async () => {
+    const fb = document.getElementById("adminFeedback");
+    const displayName = document.getElementById("newAdmDisplay").value.trim() || "Staff Admin";
+    const username = document.getElementById("newAdmUser").value.trim().toLowerCase();
+    const pass = document.getElementById("newAdmPass").value;
+
+    if (!username || pass.length < 8) {
+      fb.textContent = "Username required & password min. 8 chars.";
+      return;
+    }
+
+    const users = getUsers();
+    if (users[username]) {
+      fb.textContent = "Username already exists.";
+      return;
+    }
+
+    const salt = generateSalt();
+    const hash = await hashPassword(pass, salt);
+    users[username] = {
+      username,
+      displayName,
+      salt,
+      hash,
+      avatar: "",
+      points: 0,
+      albums: [],
+      isAdmin: true
+    };
+    saveUsers(users);
+
+    document.getElementById("newAdmDisplay").value = "";
+    document.getElementById("newAdmUser").value = "";
+    document.getElementById("newAdmPass").value = "";
+    fb.textContent = `✦ Admin @${username} created! ✦`;
+    refreshAdminList();
+  });
+})();
+/* === PROFILE PAGE REDESIGN & PFP EDIT ADD-ON === */
+(function () {
+  const passSec = document.getElementById("passSection");
+  if (!passSec) return;
+
+  // Verstecktes File-Input für Profilbild-Änderung anlegen
+  const editInput = document.createElement("input");
+  editInput.type = "file";
+  editInput.accept = "image/*";
+  editInput.hidden = true;
+  document.body.appendChild(editInput);
+
+  editInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+    if (!file || !user) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const users = getUsers();
+      users[user.username].avatar = reader.result;
+      saveUsers(users);
+      window.renderAccountView();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  const prevRender = window.renderAccountView;
+  window.renderAccountView = function () {
+    if (typeof prevRender === "function") prevRender();
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+    if (!user) return;
+
+    const avatarSrc = user.avatar || (typeof DEFAULT_AVATAR !== "undefined" ? DEFAULT_AVATAR : "");
+    const albumsHtml = user.albums && user.albums.length
+      ? user.albums.map((a) => `<li>✦ ${a}</li>`).join("")
+      : "<li>No albums yet</li>";
+
+    passSec.innerHTML = `
+      <span class="ornament">ʚ♡ɞ HONEYDROP PASS ʚ♡ɞ</span>
+      <div class="pass-hero">
+        <div class="pass-avatar-wrap">
+          <img src="${avatarSrc}" alt="Avatar" class="pass-avatar-large">
+          <button type="button" id="btnEditProfilePfp" class="edit-pfp-circle" title="Edit Photo">✎</button>
+        </div>
+        <h3 style="margin:0;font-size:1.1rem;">${user.displayName}</h3>
+        <p class="sub-note" style="margin:2px 0 6px;">@${user.username}</p>
+        <span class="score-pill">${user.points} Luvbee Points</span>
+      </div>
+
+      <div class="pass-section-box">
+        <span class="pass-section-title">✦ My Albums ✦</span>
+        <ul class="album-tags" style="margin:0;">${albumsHtml}</ul>
+      </div>
+
+      <div class="pass-section-box">
+        <span class="pass-section-title">✦ Dashboards ✦</span>
+        ${user.isAdmin
+          ? `<button type="button" id="btnOpenAdminFromProfile" class="gold-btn" style="width:100%;margin:0;">✦ Admin Dashboard ✦</button>`
+          : `<button type="button" id="btnGoArcadeFromProfile" class="ctrl-btn" style="width:100%;font-size:0.8rem;">✦ Luvbee Game Arcade ✦</button>`
+        }
+      </div>
+
+      <button type="button" id="btnProfileLogoutNew" class="back-btn" style="width:100%;margin:4px 0 0;">Sign Out</button>
+    `;
+
+    document.getElementById("btnEditProfilePfp").onclick = () => editInput.click();
+
+    document.getElementById("btnOpenAdminFromProfile")?.addEventListener("click", () => {
+      document.getElementById("accountModal")?.classList.add("hidden");
+      document.getElementById("adminPinGate")?.classList.add("hidden");
+      document.getElementById("adminPanelBody")?.classList.remove("hidden");
+      document.getElementById("adminModal")?.classList.remove("hidden");
+    });
+
+    document.getElementById("btnGoArcadeFromProfile")?.addEventListener("click", () => {
+      document.getElementById("accountModal")?.classList.add("hidden");
+      if (typeof switchMainTab === "function") switchMainTab("games");
+    });
+
+    document.getElementById("btnProfileLogoutNew").onclick = () => {
+      localStorage.removeItem(SESSION_KEY);
+      window.renderAccountView();
+    };
+  };
+
+  window.renderAccountView();
+})();
+/* === FIX PROFILE ICON CLICK & NEW RENDER === */
+(function () {
+  const passSec = document.getElementById("passSection");
+  const authSec = document.getElementById("authSection");
+  const accModal = document.getElementById("accountModal");
+  if (!passSec || !authSec || !accModal) return;
+
+  const editInput = document.createElement("input");
+  editInput.type = "file";
+  editInput.accept = "image/*";
+  editInput.hidden = true;
+  document.body.appendChild(editInput);
+
+  editInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    const user = getCurrentUser();
+    if (!file || !user) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const users = getUsers();
+      users[user.username].avatar = reader.result;
+      saveUsers(users);
+      window.renderAccountView();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  window.renderAccountView = function () {
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+    if (!user) {
+      authSec.classList.remove("hidden");
+      passSec.classList.add("hidden");
+      return;
+    }
+
+    authSec.classList.add("hidden");
+    passSec.classList.remove("hidden");
+
+    const avatarSrc = user.avatar || (typeof DEFAULT_AVATAR !== "undefined" ? DEFAULT_AVATAR : "");
+    const albumsHtml = user.albums && user.albums.length
+      ? user.albums.map((a) => `<li>✦ ${a}</li>`).join("")
+      : "<li>No albums yet</li>";
+
+    passSec.innerHTML = `
+      <span class="ornament">ʚ♡ɞ HONEYDROP PASS ʚ♡ɞ</span>
+      <div class="pass-hero">
+        <div class="pass-avatar-wrap">
+          <img src="${avatarSrc}" alt="Avatar" class="pass-avatar-large">
+          <button type="button" id="btnEditProfilePfp" class="edit-pfp-circle" title="Edit Photo">✎</button>
+        </div>
+        <h3 style="margin:0;font-size:1.1rem;">${user.displayName}</h3>
+        <p class="sub-note" style="margin:2px 0 6px;">@${user.username}</p>
+        <span class="score-pill">${user.points} Luvbee Points</span>
+      </div>
+
+      <div class="pass-section-box">
+        <span class="pass-section-title">✦ My Albums ✦</span>
+        <ul class="album-tags" style="margin:0;">${albumsHtml}</ul>
+      </div>
+
+      <div class="pass-section-box">
+        <span class="pass-section-title">✦ Dashboards ✦</span>
+        ${user.isAdmin
+          ? `<button type="button" id="btnOpenAdminFromProfile" class="gold-btn" style="width:100%;margin:0;">✦ Admin Dashboard ✦</button>`
+          : `<button type="button" id="btnGoArcadeFromProfile" class="ctrl-btn" style="width:100%;font-size:0.8rem;">✦ Luvbee Game Arcade ✦</button>`
+        }
+      </div>
+
+      <button type="button" id="btnProfileLogoutNew" class="back-btn" style="width:100%;margin:4px 0 0;">Sign Out</button>
+    `;
+
+    document.getElementById("btnEditProfilePfp").onclick = () => editInput.click();
+
+    document.getElementById("btnOpenAdminFromProfile")?.addEventListener("click", () => {
+      accModal.classList.add("hidden");
+      document.getElementById("adminPinGate")?.classList.add("hidden");
+      document.getElementById("adminPanelBody")?.classList.remove("hidden");
+      document.getElementById("adminModal")?.classList.remove("hidden");
+    });
+
+    document.getElementById("btnGoArcadeFromProfile")?.addEventListener("click", () => {
+      accModal.classList.add("hidden");
+      if (typeof switchMainTab === "function") switchMainTab("games");
+    });
+
+    document.getElementById("btnProfileLogoutNew").onclick = () => {
+      localStorage.removeItem(SESSION_KEY);
+      window.renderAccountView();
+    };
+  };
+
+  // Sicherer Klick-Handler für dein Profil-Icon oben rechts
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("#btnAccount, header button, header a");
+    if (!btn) return;
+    const isShop = (btn.id === "btnShop") || (btn.getAttribute("aria-label") || "").toLowerCase().includes("shop");
+    if (!isShop && (btn.id === "btnAccount" || btn.querySelector("circle") || Array.from(btn.parentElement?.children || []).indexOf(btn) === 1)) {
+      e.preventDefault();
+      window.renderAccountView();
+      accModal.classList.remove("hidden");
+    }
+  }, true);
+
+  window.renderAccountView();
+})();
+/* === EDIT DISPLAY NAME & USERNAME ON PROFILE ADD-ON === */
+(function () {
+  const passSec = document.getElementById("passSection");
+  if (!passSec) return;
+
+  const baseRender = window.renderAccountView;
+  window.renderAccountView = function () {
+    if (typeof baseRender === "function") baseRender();
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+    const hero = passSec.querySelector(".pass-hero");
+    if (!user || !hero) return;
+
+    const h3 = hero.querySelector("h3");
+    const sub = hero.querySelector(".sub-note");
+    if (!h3 || !sub) return;
+
+    // Kleinen Edit-Stift direkt hinter den Display Name setzen
+    const editNameBtn = document.createElement("button");
+    editNameBtn.type = "button";
+    editNameBtn.textContent = " ✎";
+    editNameBtn.title = "Edit Profile Name";
+    editNameBtn.style.cssText = "background:none;border:none;color:#8c5c47;font-size:0.95rem;cursor:pointer;padding:0 4px;";
+    h3.appendChild(editNameBtn);
+
+    // Inline-Bearbeitungsfeld vorbereiten (anfangs versteckt)
+    const editBox = document.createElement("div");
+    editBox.className = "cafe-form hidden";
+    editBox.style.cssText = "width:100%;margin:6px 0 8px;";
+    editBox.innerHTML = `
+      <input type="text" id="editDisplayInput" value="${user.displayName}" placeholder="Display Name" maxlength="24" style="text-align:center;font-size:0.82rem;padding:6px 10px;">
+      <input type="text" id="editUserInput" value="${user.username}" placeholder="Username" maxlength="18" style="text-align:center;font-size:0.82rem;padding:6px 10px;">
+      <div style="display:flex;gap:6px;justify-content:center;">
+        <button type="button" id="btnSaveProfileNames" class="gold-btn" style="padding:5px 14px;font-size:0.76rem;margin:0;">✦ Save ✦</button>
+        <button type="button" id="btnCancelProfileNames" class="back-btn" style="padding:5px 12px;font-size:0.76rem;margin:0;">Cancel</button>
+      </div>
+      <p id="editProfileMsg" class="status-msg" style="margin:2px 0 0;font-size:0.74rem;"></p>
+    `;
+    hero.insertBefore(editBox, sub.nextSibling);
+
+    editNameBtn.onclick = () => {
+      editBox.classList.toggle("hidden");
+    };
+
+    document.getElementById("btnCancelProfileNames").onclick = () => {
+      editBox.classList.add("hidden");
+    };
+
+    document.getElementById("btnSaveProfileNames").onclick = () => {
+      const newDisplay = document.getElementById("editDisplayInput").value.trim();
+      const newUser = document.getElementById("editUserInput").value.trim().toLowerCase().replace(/[^a-z0-9._]/g, "");
+      const msg = document.getElementById("editProfileMsg");
+
+      if (!newDisplay || !newUser) {
+        msg.textContent = "Please enter a valid name.";
+        return;
+      }
+
+      const users = getUsers();
+      if (newUser !== user.username && users[newUser]) {
+        msg.textContent = "Username is already taken.";
+        return;
+      }
+
+      const updated = { ...user, displayName: newDisplay, username: newUser };
+      if (newUser !== user.username) {
+        delete users[user.username];
+        localStorage.setItem(SESSION_KEY, newUser);
+      }
+      users[newUser] = updated;
+      saveUsers(users);
+      window.renderAccountView();
+    };
+  };
+
+  window.renderAccountView();
+})();
+/* === EDIT PROFILE (NAME + 14-DAY USERNAME COOLDOWN) ADD-ON === */
+(function () {
+  const passSec = document.getElementById("passSection");
+  if (!passSec) return;
+
+  const COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000; // 14 Tage
+
+  function enhanceProfileEdit() {
+    const hero = passSec.querySelector(".pass-hero");
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+    if (!hero || !user || hero.dataset.editReady === "true") return;
+    hero.dataset.editReady = "true";
+
+    const now = Date.now();
+    const lastChange = user.lastUsernameChange || 0;
+    const msLeft = COOLDOWN_MS - (now - lastChange);
+    const usernameLocked = lastChange > 0 && msLeft > 0;
+    const daysLeft = Math.ceil(msLeft / (24 * 60 * 60 * 1000));
+
+    // Eigener Edit-Button unter @username
+    const openEditBtn = document.createElement("button");
+    openEditBtn.type = "button";
+    openEditBtn.className = "back-btn";
+    openEditBtn.style.cssText = "margin:6px 0 2px;padding:4px 12px;font-size:0.74rem;";
+    openEditBtn.textContent = "✎ Edit Profile";
+    hero.appendChild(openEditBtn);
+
+    // Bearbeitungs-Box
+    const box = document.createElement("div");
+    box.className = "cafe-form hidden";
+    box.style.cssText = "width:100%;margin-top:8px;background:#fffaf7;border:1px dashed #cfa38c;border-radius:14px;padding:10px;";
+    box.innerHTML = `
+      <label style="font-size:0.72rem;text-align:left;">Display Name</label>
+      <input type="text" id="profEditDisplay" value="${user.displayName}" maxlength="24" style="font-size:0.8rem;padding:6px 10px;">
+      <label style="font-size:0.72rem;text-align:left;">Username (@) ${usernameLocked ? `(Locked: ${daysLeft}d left)` : "(Once every 14 days)"}</label>
+      <input type="text" id="profEditUser" value="${user.username}" maxlength="18" ${usernameLocked ? "disabled" : ""} style="font-size:0.8rem;padding:6px 10px;${usernameLocked ? "opacity:0.6;" : ""}">
+      <div style="display:flex;gap:6px;justify-content:center;margin-top:4px;">
+        <button type="button" id="profSaveBtn" class="gold-btn" style="padding:5px 14px;font-size:0.75rem;margin:0;">✦ Save ✦</button>
+        <button type="button" id="profCancelBtn" class="back-btn" style="padding:5px 12px;font-size:0.75rem;margin:0;">Cancel</button>
+      </div>
+      <p id="profEditMsg" class="status-msg" style="margin:4px 0 0;font-size:0.74rem;"></p>
+    `;
+    hero.appendChild(box);
+
+    openEditBtn.onclick = () => box.classList.toggle("hidden");
+    box.querySelector("#profCancelBtn").onclick = () => box.classList.add("hidden");
+
+    box.querySelector("#profSaveBtn").onclick = () => {
+      const newDisplay = box.querySelector("#profEditDisplay").value.trim();
+      const rawUser = box.querySelector("#profEditUser").value.trim().toLowerCase().replace(/[^a-z0-9._]/g, "");
+      const msg = box.querySelector("#profEditMsg");
+
+      if (!newDisplay) {
+        msg.textContent = "Display Name cannot be empty.";
+        return;
+      }
+
+      const users = getUsers();
+      let finalUsername = user.username;
+      let updatedTimestamp = user.lastUsernameChange || 0;
+
+      if (!usernameLocked && rawUser && rawUser !== user.username) {
+        if (users[rawUser]) {
+          msg.textContent = "Username is already taken.";
+          return;
+        }
+        finalUsername = rawUser;
+        updatedTimestamp = Date.now();
+      }
+
+      const updatedUser = {
+        ...user,
+        displayName: newDisplay,
+        username: finalUsername,
+        lastUsernameChange: updatedTimestamp
+      };
+
+      if (finalUsername !== user.username) {
+        delete users[user.username];
+        localStorage.setItem(SESSION_KEY, finalUsername);
+      }
+      users[finalUsername] = updatedUser;
+      saveUsers(users);
+      if (typeof window.renderAccountView === "function") window.renderAccountView();
+    };
+  }
+
+  // Überwacht automatisch jede Aktualisierung der Profilansicht
+  const observer = new MutationObserver(enhanceProfileEdit);
+  observer.observe(passSec, { childList: true, subtree: true });
+  enhanceProfileEdit();
+})();
+/* === LIVE LUVBEE POINTS & ACCOUNT SYNC ADD-ON === */
+(function () {
+  // Zentrale Funktion zum Gutschreiben / Abziehen von Luvbee Points
+  window.syncUserPoints = function (delta, newAlbum) {
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+    if (!user) return null;
+
+    const users = getUsers();
+    const acc = users[user.username];
+    if (!acc) return null;
+
+    acc.points = Math.max(0, (Number(acc.points) || 0) + Number(delta || 0));
+    if (newAlbum && !acc.albums.includes(newAlbum)) {
+      acc.albums.push(newAlbum);
+    }
+    saveUsers(users);
+
+    // Live-Anzeige im Shop und im Honeydrop Pass aktualisieren
+    const shopBal = document.getElementById("shopBalance");
+    if (shopBal) shopBal.textContent = acc.points + " Luvbee";
+
+    if (typeof window.renderAccountView === "function") {
+      window.renderAccountView();
+    }
+    return acc;
+  };
+
+  // Alle Spiel-Belohnungen auf die Live-Sync-Funktion umleiten
+  window.awardLuvbeePoints = function (amount, msgEl) {
+    const updated = window.syncUserPoints(amount);
+    if (updated) {
+      if (msgEl) {
+        msgEl.textContent = `✦ +${amount} Luvbee Points saved! (Total: ${updated.points} Luvbee pts) ✦`;
+      }
+    } else if (msgEl) {
+      msgEl.textContent = `✦ Earned ${amount} Luvbee Points — Sign in to save them! ✦`;
+    }
+  };
+
+  // Auch Admin-Punktevergabe sofort im Profil sichtbar machen
+  document.getElementById("btnGivePoints")?.addEventListener("click", () => {
+    setTimeout(() => {
+      if (typeof window.renderAccountView === "function") window.renderAccountView();
+    }, 50);
+  });
+
+  // Shop-Anzeige beim Öffnen auf Luvbee Points synchronisieren
+  document.addEventListener("click", (e) => {
+    const shopBtn = e.target.closest("#btnShop, header button, header a");
+    if (!shopBtn) return;
+    const isShop = shopBtn.id === "btnShop" || (shopBtn.getAttribute("aria-label") || "").toLowerCase().includes("shop");
+    if (isShop) {
+      const u = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+      const shopBal = document.getElementById("shopBalance");
+      if (shopBal) shopBal.textContent = (u ? u.points : 0) + " Luvbee";
+    }
+  }, true);
+})();
+
+
+
+
+
+
+
+                                                                                                                                                                     
+  </script>
+</body>
+</html>
